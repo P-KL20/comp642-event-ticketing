@@ -1,0 +1,65 @@
+{
+  "note": "Proposed synthetic ID/category contract. Both team members must approve before implementation. Real SQL and MongoDB records are not created by this file.",
+  "events": [
+    {
+      "eventId": 101,
+      "category": "conference"
+    },
+    {
+      "eventId": 102,
+      "category": "concert"
+    },
+    {
+      "eventId": 103,
+      "category": "sporting_event"
+    },
+    {
+      "eventId": 104,
+      "category": "university_event"
+    },
+    {
+      "eventId": 105,
+      "category": "workshop"
+    },
+    {
+      "eventId": 106,
+      "category": "community_event"
+    },
+    {
+      "eventId": 107,
+      "category": "concert"
+    },
+    {
+      "eventId": 108,
+      "category": "conference"
+    },
+    {
+      "eventId": 109,
+      "category": "workshop"
+    },
+    {
+      "eventId": 110,
+      "category": "sporting_event"
+    },
+    {
+      "eventId": 111,
+      "category": "university_event"
+    },
+    {
+      "eventId": 112,
+      "category": "community_event"
+    },
+    {
+      "eventId": 113,
+      "category": "concert"
+    },
+    {
+      "eventId": 114,
+      "category": "conference"
+    },
+    {
+      "eventId": 115,
+      "category": "workshop"
+    }
+  ]
+}

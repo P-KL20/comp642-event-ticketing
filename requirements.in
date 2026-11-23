@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+psycopg[binary]
+pymongo
+redis
+python-dotenv
+pytest
+httpx
+matplotlib

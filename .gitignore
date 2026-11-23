@@ -1,0 +1,22 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# OS/editor transient files
+.DS_Store
+Thumbs.db
+.vscode/*.log
+# Local generated data or diagnostics (retain reviewed evidence explicitly)
+*.sqlite3
+*.db
+*.log
+results/benchmark/tmp/
