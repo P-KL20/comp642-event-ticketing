@@ -1,0 +1,1195 @@
+
+Preparing database: service_demo
+true
+{
+  ok: 1
+}
+
+Loading sample events
+[
+  {
+    _id: ObjectId('6b05f944d537a191035176c4'),
+    eventId: 101,
+    description: 'A conference about AI and data science.',
+    eventType: 'conference',
+    reviews: [
+      {
+        userId: 204,
+        rating: 5,
+        comment: 'Excellent presentations. I learned alot of new information.'
+      }
+    ],
+    schedule: [
+      {
+        time: '09:00',
+        session: 'Opening Keynote',
+        room: 'Grand Ballroom'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'Generative AI',
+          'RAG',
+          'Agents'
+        ]
+      }
+    ],
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176c5'),
+    eventId: 102,
+    ageRestriction: 18,
+    description: 'An evening of live rock and alternative music.',
+    eventType: 'concert',
+    genres: [
+      'Rock',
+      'Alternative',
+      'Indie'
+    ],
+    performers: [
+      'Artist A',
+      'Artist B',
+      'Band C'
+    ],
+    reviews: [
+      {
+        userId: 204,
+        rating: 4,
+        comment: 'Great performances and venue organization'
+      }
+    ],
+    tags: [
+      'Live Music',
+      'Rock',
+      'Indie'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176c6'),
+    eventId: 103,
+    competition: {
+      name: 'University Basketball League',
+      stage: 'Regular Season'
+    },
+    description: 'A university basketball game.',
+    eventType: 'sporting_event',
+    reviews: [],
+    sport: 'Basketball',
+    tags: [
+      'Sports',
+      'Basketball',
+      'University'
+    ],
+    teams: [
+      {
+        name: 'Northridge Matadors',
+        role: 'home'
+      },
+      {
+        name: 'Fresno Bulldogs',
+        role: 'away'
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176c7'),
+    eventId: 104,
+    activities: [
+      'Poster presentations',
+      'Research demonstrations'
+    ],
+    audience: [
+      'Students',
+      'Faculty',
+      'Community'
+    ],
+    department: 'Graduate Studies',
+    description: 'A campus showcase of student research projects.',
+    eventType: 'university_event',
+    registrationRequired: false,
+    reviews: [],
+    tags: [
+      'University',
+      'Research',
+      'Student Projects'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176c8'),
+    eventId: 105,
+    description: 'An introductory workshop on using Python to create math educational tools',
+    eventType: 'workshop',
+    instructor: {
+      name: 'Alex Rivera',
+      organization: 'Community College Computing Lab'
+    },
+    materials: [
+      'Laptop',
+      'Python installation'
+    ],
+    prerequisites: [
+      'Basic programming knowledge'
+    ],
+    reviews: [],
+    tags: [
+      'Python',
+      'K12 Education',
+      'Math'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176c9'),
+    eventId: 106,
+    activities: [
+      'Litter collection',
+      'Recycling sorting'
+    ],
+    description: 'A neighborhood park cleanup and recycling day.',
+    eventType: 'community_event',
+    minimumAge: 12,
+    organizer: 'Neighborhood Volunteer Group',
+    reviews: [],
+    suppliesProvided: [
+      'Gloves',
+      'Trash bags'
+    ],
+    tags: [
+      'Community',
+      'Environment',
+      'Volunteering'
+    ],
+    volunteerRoles: [
+      'Cleanup volunteer',
+      'Supply coordinator'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176ca'),
+    eventId: 107,
+    ageRestriction: 5,
+    description: 'An daytime festival of alternative pop and dance music.',
+    eventType: 'concert',
+    genres: [
+      'Pop',
+      'Dance',
+      'Alternative'
+    ],
+    performers: [
+      'Artist A',
+      'Artist B',
+      'Band C',
+      'Band D',
+      'DJ E'
+    ],
+    reviews: [
+      {
+        userId: 204,
+        rating: 5,
+        comment: 'Amazing vibe and people! Great sound and viewing areas.'
+      }
+    ],
+    tags: [
+      'Live Music',
+      'Festival',
+      'Pop',
+      'Dance',
+      'Alternative'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176cb'),
+    eventId: 108,
+    description: 'A conference on cybersecurity and data privacy.',
+    eventType: 'conference',
+    reviews: [],
+    schedule: [
+      {
+        time: '10:00',
+        session: 'Privacy in Connected Systems',
+        room: 'Room A'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Jordan Patel',
+        organization: 'Example Security Lab',
+        topics: [
+          'Data privacy',
+          'Secure systems'
+        ]
+      }
+    ],
+    tags: [
+      'Cybersecurity',
+      'Privacy'
+    ],
+    tracks: [
+      'Security',
+      'Privacy'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176cc'),
+    eventId: 109,
+    description: 'A hands-on introduction to digital music production.',
+    eventType: 'workshop',
+    instructor: {
+      name: 'Taylor Brooks',
+      organization: 'Community Music Studio'
+    },
+    learningOutcomes: [
+      'Arrange a short track',
+      'Apply basic audio effects'
+    ],
+    materials: [
+      'Laptop',
+      'Headphones'
+    ],
+    prerequisites: [
+      'Basic computer skills'
+    ],
+    reviews: [],
+    tags: [
+      'Music',
+      'Audio',
+      'Production'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176cd'),
+    eventId: 110,
+    competition: {
+      name: 'University Volleyball Invitational',
+      stage: 'Group Stage'
+    },
+    description: 'A university volleyball match.',
+    eventType: 'sporting_event',
+    reviews: [],
+    sport: 'Volleyball',
+    tags: [
+      'Sports',
+      'Volleyball',
+      'University'
+    ],
+    teams: [
+      {
+        name: 'Northridge Matadors',
+        role: 'home'
+      },
+      {
+        name: 'Coastal Waves',
+        role: 'away'
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176ce'),
+    eventId: 111,
+    audience: [
+      'Students',
+      'Recent graduates'
+    ],
+    department: 'Career Center',
+    description: 'A campus career fair connecting students with local employers.',
+    employers: [
+      {
+        name: 'Example Software Studio',
+        industries: [
+          'Software'
+        ]
+      },
+      {
+        name: 'Example Analytics Group',
+        industries: [
+          'Data Analytics'
+        ]
+      }
+    ],
+    eventType: 'university_event',
+    resumeRecommended: true,
+    reviews: [],
+    tags: [
+      'University',
+      'Careers',
+      'Networking'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176cf'),
+    eventId: 112,
+    acceptedDonations: [
+      'Canned vegetables',
+      'Rice',
+      'Pasta'
+    ],
+    beneficiary: 'Neighborhood Food Pantry',
+    description: 'A community food drive supporting a local pantry.',
+    dropOffInstructions: 'Bring unopened, shelf-stable food to the collection tables.',
+    eventType: 'community_event',
+    organizer: 'Community Outreach Collective',
+    reviews: [],
+    tags: [
+      'Community',
+      'Food Drive',
+      'Volunteering'
+    ],
+    volunteerRoles: [
+      'Donation intake',
+      'Sorting',
+      'Packing'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176d0'),
+    eventId: 113,
+    ageRestriction: 0,
+    description: 'An evening of acoustic folk and jazz performances.',
+    eventType: 'concert',
+    genres: [
+      'Folk',
+      'Jazz'
+    ],
+    performers: [
+      'The Cedar Trio',
+      'Maya Ellis'
+    ],
+    reviews: [],
+    seatingStyle: 'Seated',
+    tags: [
+      'Live Music',
+      'Acoustic',
+      'Jazz'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176d1'),
+    eventId: 114,
+    description: 'A conference on sustainable engineering and clean energy.',
+    eventType: 'conference',
+    posterTopics: [
+      'Renewable energy',
+      'Sustainable materials'
+    ],
+    reviews: [],
+    schedule: [
+      {
+        time: '09:30',
+        session: 'Clean Energy Systems',
+        room: 'Main Hall'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Avery Morgan',
+        organization: 'Example Energy Institute',
+        topics: [
+          'Solar energy',
+          'Energy storage'
+        ]
+      }
+    ],
+    tags: [
+      'Sustainability',
+      'Engineering',
+      'Clean Energy'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176d2'),
+    eventId: 115,
+    description: 'A beginner workshop on building web APIs with Python.',
+    eventType: 'workshop',
+    instructor: {
+      name: 'Sam Lee',
+      organization: 'Community Developer Group'
+    },
+    learningOutcomes: [
+      'Create an API route',
+      'Validate request data',
+      'Test an endpoint'
+    ],
+    materials: [
+      'Laptop',
+      'Python installation',
+      'Code editor'
+    ],
+    prerequisites: [
+      'Basic Python knowledge'
+    ],
+    reviews: [],
+    tags: [
+      'Python',
+      'Web Development',
+      'APIs'
+    ]
+  }
+]
+
+Creating indexes
+Create a unique index on eventId:
+eventId_1
+
+Indexes on event_content:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      eventId: 1
+    },
+    name: 'eventId_1',
+    unique: true
+  }
+]
+
+Running queries
+Query 1: Find events tagged AI
+[
+  {
+    _id: ObjectId('6b05f944d537a191035176c4'),
+    eventId: 101,
+    description: 'A conference about AI and data science.',
+    eventType: 'conference',
+    reviews: [
+      {
+        userId: 204,
+        rating: 5,
+        comment: 'Excellent presentations. I learned alot of new information.'
+      }
+    ],
+    schedule: [
+      {
+        time: '09:00',
+        session: 'Opening Keynote',
+        room: 'Grand Ballroom'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'Generative AI',
+          'RAG',
+          'Agents'
+        ]
+      }
+    ],
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  }
+]
+
+Query 2: Find events with Maria Chen
+[
+  {
+    eventId: 101,
+    eventType: 'conference',
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'Generative AI',
+          'RAG',
+          'Agents'
+        ]
+      }
+    ]
+  }
+]
+
+Query 3: Find events with review of 4 or higher
+[
+  {
+    eventId: 101,
+    eventType: 'conference',
+    reviews: [
+      {
+        userId: 204,
+        rating: 5,
+        comment: 'Excellent presentations. I learned alot of new information.'
+      }
+    ]
+  },
+  {
+    eventId: 102,
+    eventType: 'concert',
+    reviews: [
+      {
+        userId: 204,
+        rating: 4,
+        comment: 'Great performances and venue organization'
+      }
+    ]
+  },
+  {
+    eventId: 107,
+    eventType: 'concert',
+    reviews: [
+      {
+        userId: 204,
+        rating: 5,
+        comment: 'Amazing vibe and people! Great sound and viewing areas.'
+      }
+    ]
+  }
+]
+
+Query 4: Find Indie concerts:
+[
+  {
+    eventId: 102,
+    genres: [
+      'Rock',
+      'Alternative',
+      'Indie'
+    ],
+    performers: [
+      'Artist A',
+      'Artist B',
+      'Band C'
+    ]
+  }
+]
+
+Query 5: Find events tagged AI or Python
+[
+  {
+    eventId: 101,
+    eventType: 'conference',
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  },
+  {
+    eventId: 105,
+    eventType: 'workshop',
+    tags: [
+      'Python',
+      'K12 Education',
+      'Math'
+    ]
+  },
+  {
+    eventId: 115,
+    eventType: 'workshop',
+    tags: [
+      'Python',
+      'Web Development',
+      'APIs'
+    ]
+  }
+]
+Query 6: Find Matadors home basketball games
+[
+  {
+    eventId: 103,
+    sport: 'Basketball',
+    teams: [
+      {
+        name: 'Northridge Matadors',
+        role: 'home'
+      },
+      {
+        name: 'Fresno Bulldogs',
+        role: 'away'
+      }
+    ]
+  }
+]
+
+Query 7: Find concerts with a minimum age of 13 or below
+[
+  {
+    eventId: 107,
+    ageRestriction: 5,
+    performers: [
+      'Artist A',
+      'Artist B',
+      'Band C',
+      'Band D',
+      'DJ E'
+    ]
+  },
+  {
+    eventId: 113,
+    ageRestriction: 0,
+    performers: [
+      'The Cedar Trio',
+      'Maya Ellis'
+    ]
+  }
+]
+
+Query 8: Find events user 204 rated 4 or higher
+[
+  {
+    eventId: 101,
+    eventType: 'conference',
+    reviews: [
+      {
+        userId: 204,
+        rating: 5,
+        comment: 'Excellent presentations. I learned alot of new information.'
+      }
+    ]
+  },
+  {
+    eventId: 102,
+    eventType: 'concert',
+    reviews: [
+      {
+        userId: 204,
+        rating: 4,
+        comment: 'Great performances and venue organization'
+      }
+    ]
+  },
+  {
+    eventId: 107,
+    eventType: 'concert',
+    reviews: [
+      {
+        userId: 204,
+        rating: 5,
+        comment: 'Amazing vibe and people! Great sound and viewing areas.'
+      }
+    ]
+  }
+]
+
+Updating an event
+Update: Modify conference 101's description
+
+Before:
+{
+  _id: ObjectId('6b05f944d537a191035176c4'),
+  eventId: 101,
+  description: 'A conference about AI and data science.',
+  eventType: 'conference',
+  reviews: [
+    {
+      userId: 204,
+      rating: 5,
+      comment: 'Excellent presentations. I learned alot of new information.'
+    }
+  ],
+  schedule: [
+    {
+      time: '09:00',
+      session: 'Opening Keynote',
+      room: 'Grand Ballroom'
+    }
+  ],
+  speakers: [
+    {
+      name: 'Maria Chen',
+      organization: 'TechAI',
+      topics: [
+        'Generative AI',
+        'RAG',
+        'Agents'
+      ]
+    }
+  ],
+  tags: [
+    'AI',
+    'Data Science'
+  ]
+}
+
+After:
+{
+  _id: ObjectId('6b05f944d537a191035176c4'),
+  eventId: 101,
+  description: 'A conference exploring AI and data science, and upcoming applications in industry.',
+  eventType: 'conference',
+  reviews: [
+    {
+      userId: 204,
+      rating: 5,
+      comment: 'Excellent presentations. I learned alot of new information.'
+    }
+  ],
+  schedule: [
+    {
+      time: '09:00',
+      session: 'Opening Keynote',
+      room: 'Grand Ballroom'
+    }
+  ],
+  speakers: [
+    {
+      name: 'Maria Chen',
+      organization: 'TechAI',
+      topics: [
+        'Generative AI',
+        'RAG',
+        'Agents'
+      ]
+    }
+  ],
+  tags: [
+    'AI',
+    'Data Science'
+  ]
+}
+
+Deleting an event
+
+DELETE: Remove festival 107
+
+Before deletion:
+{
+  _id: ObjectId('6b05f944d537a191035176ca'),
+  eventId: 107,
+  ageRestriction: 5,
+  description: 'An daytime festival of alternative pop and dance music.',
+  eventType: 'concert',
+  genres: [
+    'Pop',
+    'Dance',
+    'Alternative'
+  ],
+  performers: [
+    'Artist A',
+    'Artist B',
+    'Band C',
+    'Band D',
+    'DJ E'
+  ],
+  reviews: [
+    {
+      userId: 204,
+      rating: 5,
+      comment: 'Amazing vibe and people! Great sound and viewing areas.'
+    }
+  ],
+  tags: [
+    'Live Music',
+    'Festival',
+    'Pop',
+    'Dance',
+    'Alternative'
+  ]
+}
+
+Deletion result:
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+After deletion:
+null
+
+Final documents
+[
+  {
+    _id: ObjectId('6b05f944d537a191035176c4'),
+    eventId: 101,
+    description: 'A conference exploring AI and data science, and upcoming applications in industry.',
+    eventType: 'conference',
+    reviews: [
+      {
+        userId: 204,
+        rating: 5,
+        comment: 'Excellent presentations. I learned alot of new information.'
+      }
+    ],
+    schedule: [
+      {
+        time: '09:00',
+        session: 'Opening Keynote',
+        room: 'Grand Ballroom'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'Generative AI',
+          'RAG',
+          'Agents'
+        ]
+      }
+    ],
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176c5'),
+    eventId: 102,
+    ageRestriction: 18,
+    description: 'An evening of live rock and alternative music.',
+    eventType: 'concert',
+    genres: [
+      'Rock',
+      'Alternative',
+      'Indie'
+    ],
+    performers: [
+      'Artist A',
+      'Artist B',
+      'Band C'
+    ],
+    reviews: [
+      {
+        userId: 204,
+        rating: 4,
+        comment: 'Great performances and venue organization'
+      }
+    ],
+    tags: [
+      'Live Music',
+      'Rock',
+      'Indie'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176c6'),
+    eventId: 103,
+    competition: {
+      name: 'University Basketball League',
+      stage: 'Regular Season'
+    },
+    description: 'A university basketball game.',
+    eventType: 'sporting_event',
+    reviews: [],
+    sport: 'Basketball',
+    tags: [
+      'Sports',
+      'Basketball',
+      'University'
+    ],
+    teams: [
+      {
+        name: 'Northridge Matadors',
+        role: 'home'
+      },
+      {
+        name: 'Fresno Bulldogs',
+        role: 'away'
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176c7'),
+    eventId: 104,
+    activities: [
+      'Poster presentations',
+      'Research demonstrations'
+    ],
+    audience: [
+      'Students',
+      'Faculty',
+      'Community'
+    ],
+    department: 'Graduate Studies',
+    description: 'A campus showcase of student research projects.',
+    eventType: 'university_event',
+    registrationRequired: false,
+    reviews: [],
+    tags: [
+      'University',
+      'Research',
+      'Student Projects'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176c8'),
+    eventId: 105,
+    description: 'An introductory workshop on using Python to create math educational tools',
+    eventType: 'workshop',
+    instructor: {
+      name: 'Alex Rivera',
+      organization: 'Community College Computing Lab'
+    },
+    materials: [
+      'Laptop',
+      'Python installation'
+    ],
+    prerequisites: [
+      'Basic programming knowledge'
+    ],
+    reviews: [],
+    tags: [
+      'Python',
+      'K12 Education',
+      'Math'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176c9'),
+    eventId: 106,
+    activities: [
+      'Litter collection',
+      'Recycling sorting'
+    ],
+    description: 'A neighborhood park cleanup and recycling day.',
+    eventType: 'community_event',
+    minimumAge: 12,
+    organizer: 'Neighborhood Volunteer Group',
+    reviews: [],
+    suppliesProvided: [
+      'Gloves',
+      'Trash bags'
+    ],
+    tags: [
+      'Community',
+      'Environment',
+      'Volunteering'
+    ],
+    volunteerRoles: [
+      'Cleanup volunteer',
+      'Supply coordinator'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176cb'),
+    eventId: 108,
+    description: 'A conference on cybersecurity and data privacy.',
+    eventType: 'conference',
+    reviews: [],
+    schedule: [
+      {
+        time: '10:00',
+        session: 'Privacy in Connected Systems',
+        room: 'Room A'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Jordan Patel',
+        organization: 'Example Security Lab',
+        topics: [
+          'Data privacy',
+          'Secure systems'
+        ]
+      }
+    ],
+    tags: [
+      'Cybersecurity',
+      'Privacy'
+    ],
+    tracks: [
+      'Security',
+      'Privacy'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176cc'),
+    eventId: 109,
+    description: 'A hands-on introduction to digital music production.',
+    eventType: 'workshop',
+    instructor: {
+      name: 'Taylor Brooks',
+      organization: 'Community Music Studio'
+    },
+    learningOutcomes: [
+      'Arrange a short track',
+      'Apply basic audio effects'
+    ],
+    materials: [
+      'Laptop',
+      'Headphones'
+    ],
+    prerequisites: [
+      'Basic computer skills'
+    ],
+    reviews: [],
+    tags: [
+      'Music',
+      'Audio',
+      'Production'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176cd'),
+    eventId: 110,
+    competition: {
+      name: 'University Volleyball Invitational',
+      stage: 'Group Stage'
+    },
+    description: 'A university volleyball match.',
+    eventType: 'sporting_event',
+    reviews: [],
+    sport: 'Volleyball',
+    tags: [
+      'Sports',
+      'Volleyball',
+      'University'
+    ],
+    teams: [
+      {
+        name: 'Northridge Matadors',
+        role: 'home'
+      },
+      {
+        name: 'Coastal Waves',
+        role: 'away'
+      }
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176ce'),
+    eventId: 111,
+    audience: [
+      'Students',
+      'Recent graduates'
+    ],
+    department: 'Career Center',
+    description: 'A campus career fair connecting students with local employers.',
+    employers: [
+      {
+        name: 'Example Software Studio',
+        industries: [
+          'Software'
+        ]
+      },
+      {
+        name: 'Example Analytics Group',
+        industries: [
+          'Data Analytics'
+        ]
+      }
+    ],
+    eventType: 'university_event',
+    resumeRecommended: true,
+    reviews: [],
+    tags: [
+      'University',
+      'Careers',
+      'Networking'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176cf'),
+    eventId: 112,
+    acceptedDonations: [
+      'Canned vegetables',
+      'Rice',
+      'Pasta'
+    ],
+    beneficiary: 'Neighborhood Food Pantry',
+    description: 'A community food drive supporting a local pantry.',
+    dropOffInstructions: 'Bring unopened, shelf-stable food to the collection tables.',
+    eventType: 'community_event',
+    organizer: 'Community Outreach Collective',
+    reviews: [],
+    tags: [
+      'Community',
+      'Food Drive',
+      'Volunteering'
+    ],
+    volunteerRoles: [
+      'Donation intake',
+      'Sorting',
+      'Packing'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176d0'),
+    eventId: 113,
+    ageRestriction: 0,
+    description: 'An evening of acoustic folk and jazz performances.',
+    eventType: 'concert',
+    genres: [
+      'Folk',
+      'Jazz'
+    ],
+    performers: [
+      'The Cedar Trio',
+      'Maya Ellis'
+    ],
+    reviews: [],
+    seatingStyle: 'Seated',
+    tags: [
+      'Live Music',
+      'Acoustic',
+      'Jazz'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176d1'),
+    eventId: 114,
+    description: 'A conference on sustainable engineering and clean energy.',
+    eventType: 'conference',
+    posterTopics: [
+      'Renewable energy',
+      'Sustainable materials'
+    ],
+    reviews: [],
+    schedule: [
+      {
+        time: '09:30',
+        session: 'Clean Energy Systems',
+        room: 'Main Hall'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Avery Morgan',
+        organization: 'Example Energy Institute',
+        topics: [
+          'Solar energy',
+          'Energy storage'
+        ]
+      }
+    ],
+    tags: [
+      'Sustainability',
+      'Engineering',
+      'Clean Energy'
+    ]
+  },
+  {
+    _id: ObjectId('6b05f944d537a191035176d2'),
+    eventId: 115,
+    description: 'A beginner workshop on building web APIs with Python.',
+    eventType: 'workshop',
+    instructor: {
+      name: 'Sam Lee',
+      organization: 'Community Developer Group'
+    },
+    learningOutcomes: [
+      'Create an API route',
+      'Validate request data',
+      'Test an endpoint'
+    ],
+    materials: [
+      'Laptop',
+      'Python installation',
+      'Code editor'
+    ],
+    prerequisites: [
+      'Basic Python knowledge'
+    ],
+    reviews: [],
+    tags: [
+      'Python',
+      'Web Development',
+      'APIs'
+    ]
+  }
+]
