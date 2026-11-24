@@ -31,18 +31,31 @@ docker compose exec -T redis redis-cli ping
 
 Expected: SQL returns `1`, MongoDB shows `ok: 1`, Redis returns `PONG`. Running containers alone does **not** prove connections work.
 
-6. For Python:
+6. For Python, create and activate a Python 3.12 virtual environment, then install the pinned project dependencies:
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.in
-python -m pip freeze > requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 python -c 'import fastapi, psycopg, pymongo, redis, dotenv, pytest, httpx, matplotlib; print("Python imports OK")'
+python scripts/check_connections.py
 ```
 
-If `venv` fails due to `ensurepip`, use `sudo apt update && sudo apt install -y python3.12-venv` and retry. `requirements.txt` should be committed **after** successful install, shared with Brandon, and used on Brandon's WSL machine via `pip install -r requirements.txt`. Do not commit `.venv`.
+If creating the virtual environment fails because `ensurepip` is missing, run:
+
+```bash
+sudo apt update
+sudo apt install -y python3.12-venv
+```
+
+Then retry creating the virtual environment.
+
+`requirements.txt` contains the version-pinned dependencies verified for this project. Both Phone and Brandon should use it for normal environment setup.
+
+`requirements.in` lists the project's direct dependencies and is maintained when the team deliberately changes package requirements. Do not regenerate `requirements.txt` with `pip freeze` during normal setup.
+
+Never commit `.venv` or `.env` to GitHub.
 
 7. Record the actual versions, checks, and decisions in `docs/phase0_verification.md`. Never claim checks that have not run on each machine.
 
