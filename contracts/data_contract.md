@@ -1,4 +1,4 @@
-# COMP 642 shared data and API contract (proposed; both team members approve)
+# COMP 642 Shared Data and API Contract — Approved
 
 **Source of requirements:** Professor's *Project Start*, plus team *Project Execution Plan*. Values below are **team decisions**, not professor-mandated field names except `event_content`.
 
@@ -87,3 +87,34 @@ These are interface **specifications**, not implemented functions. The module im
 ## Handoff acceptance
 
 Both members explicitly agree on names, categories/statuses, ID manifest, response schema, and service signatures, and record any changes here before Phase 1/2 proceeds.
+
+
+## Team Contract Approval
+
+Status: Approved for Phase 1 and Phase 2 development.
+
+Phone:
+- Role: PostgreSQL, purchasing, Redis, performance
+- Approval: Approved as project foundation owner
+
+Brandon:
+- Role: MongoDB and FastAPI integration
+- Approval: Confirmed through team chat
+- Evidence: "The files in contracts/ look good to me."
+- Date: November 23, 2026
+
+### Agreed integration rules
+
+- PostgreSQL is authoritative for event IDs.
+- MongoDB eventId values must match PostgreSQL event IDs.
+- Both databases use the agreed six event categories.
+- The 15 seed IDs are 101 through 115.
+- PostgreSQL owns ticket inventory and transactions.
+- MongoDB owns flexible event content and reviews.
+- Redis provides caching and trending functionality.
+- FastAPI integrates the three databases.
+- The purchasing and Redis interfaces follow this contract.
+
+These are agreed design specifications, not yet implemented application features.
+
+Changes to these shared interfaces require approval from both Phone and Brandon.

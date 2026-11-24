@@ -5,7 +5,7 @@
 
 Online Event and Ticketing System
 
-Team: Two developers
+Team: Phone and Brandon
 
 Phase: 0 — Project Foundation and Setup
 
@@ -15,26 +15,26 @@ Local verification date: November 22, 2026
 
 | Check | Phone | Brandon |
 |---|---|---|
-| Ubuntu WSL 2 | PASS — Ubuntu WSL 2 | Pending |
-| Git | PASS — Git 2.43.0 | Pending |
-| Docker Engine | PASS — hello-world executed | Pending |
-| Docker Compose | PASS — config exit code 0 | Pending |
-| PostgreSQL | PASS — SELECT 1 returned 1 | Pending |
-| MongoDB | PASS — ping returned ok: 1 | Pending |
-| Redis | PASS — PING returned PONG | Pending |
-| Docker container health | PASS — all three healthy | Pending |
-| Python virtual environment | PASS — Python 3.12.3 | Pending |
-| Python imports | PASS — required imports | Pending |
-| pip check | PASS — no broken requirements | Pending |
-| Python DB connections | PASS — three databases | Pending |
-| requirements.txt installation | PASS — pinned packages installed; pip check passed | Pending |
-| Event ID manifest | PASS — 15 unique IDs | Pending review |
-| Event categories | PASS — all six represented | Pending review |
-| Architecture diagram | PASS — original displays | Pending |
-| Data/API contract approval | Pending | Pending |
-| GitHub access | Clone successful | Pending |
-| GitHub privacy verification | Pending | Pending |
-| GitHub foundation push | Pending | Pending |
+| Ubuntu WSL 2 | PASS — Ubuntu WSL 2 | Not separately verified |
+| Git | PASS — Git 2.43.0 | PASS |
+| Docker Engine | PASS — hello-world executed | PASS |
+| Docker Compose | PASS — config exit code 0 | PASS |
+| PostgreSQL | PASS — SELECT 1 returned 1 | PASS — Python SELECT 1 |
+| MongoDB | PASS — ping returned ok: 1 | PASS — Python ping |
+| Redis | PASS — PING returned PONG | PASS — Python PING |
+| Docker container health | PASS — all three healthy | PASS |
+| Python virtual environment | PASS — Python 3.12.3 | Not separately verified |
+| Python imports | PASS — required imports | PASS |
+| pip check | PASS — no broken requirements | PASS |
+| Python DB connections | PASS — three databases | PASS — all three connections |
+| requirements.txt installation | PASS — pinned packages installed; pip check passed | PASS |
+| Event ID manifest | PASS — 15 unique IDs | Approved — reviewed contract files |
+| Event categories | PASS — all six represented | Approved — reviewed contract files |
+| Architecture diagram | PASS — original displays | PASS |
+| Data/API contract approval | PASS | PASS — confirmed |
+| GitHub access | Clone successful | PASS |
+| GitHub privacy verification | PASS | PASS |
+| GitHub foundation push | PASS | PASS |
 
 ## Database Versions
 
@@ -73,8 +73,7 @@ MongoDB and Redis services.
 
 ## Shared Design
 
-- PostgreSQL: authoritative structured records
-  and ticket-purchase transactions.
+- PostgreSQL: authoritative structured records and ticket-purchase transactions.
 - MongoDB: flexible event content and reviews.
 - Redis: expiring event cache and trending scores.
 - Application: Python/FastAPI.
@@ -86,19 +85,14 @@ MongoDB and Redis services.
 
 ## Known Issues and Resolutions
 
-1. Existing Windows services used the default
-   MongoDB and Redis ports.
+1. Existing Windows services used the default MongoDB and Redis ports.
    Resolution: Docker host-port remapping.
 
-2. Initial inline Python test encountered a
-   python-dotenv path discovery error.
-   Resolution: use scripts/check_connections.py
-   with an explicit .env path.
+2. Initial inline Python test encountered a python-dotenv path discovery error.
+   Resolution: use scripts/check_connections.py with an explicit .env path.
 
-3. Original architecture did not appear using
-   the initial opening procedure.
-   Resolution: imported the existing diagram
-   through diagrams.net's Import From menu.
+3. Original architecture did not appear using the initial opening procedure.
+   Resolution: imported the existing diagram through diagrams.net's Import From menu.
 
 ## Security
 
@@ -109,23 +103,39 @@ MongoDB and Redis services.
 
 ## Team Approval
 
-Phone:
-Status: Pending explicit approval
-Date:
+### Phone
 
-Brandon:
-Status: Pending explicit approval
-Date:
+Status: Approved
+
+Role: PostgreSQL, purchasing, Redis, performance experiment, Phase 0 setup.
+
+Evidence: Created and verified the local foundation and shared contracts.
+
+### Brandon
+
+Status: Approved
+
+Date: November 23, 2026
+
+Evidence: Confirmed through team chat that the contracts/ files look good.
+
+Independent database connection checks:
+- PostgreSQL: PASS
+- MongoDB: PASS
+- Redis: PASS
+
+Brandon's output: "All three application-level connection checks passed."
 
 ## GitHub Handoff
 
 Repository:
 https://github.com/P-KL20/comp642-event-ticketing
 
-Repository visibility: Pending confirmation
-Latest foundation commit: Pending
-Brandon collaborator access: Pending
-Brandon environment reproduction: Pending
+Repository visibility: Private
+Latest foundation commit: da781b6
+Foundation push: PASS — pushed to origin/main
+Brandon collaborator access: PASS
+Brandon environment reproduction: PASS
 
 ## Phase 0 Acceptance
 

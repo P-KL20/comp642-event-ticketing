@@ -1,5 +1,5 @@
 {
-  "note": "Proposed synthetic ID/category contract. Both team members must approve before implementation. Real SQL and MongoDB records are not created by this file.",
+  "note": "Shared synthetic event ID and category contract approved by Phone and Brandon. These IDs are reserved for project seed data; actual SQL and MongoDB records will be created in later phases.",
   "events": [
     {
       "eventId": 101,
