@@ -4,7 +4,7 @@
 
 **Due:** December 4, 2026, 8:00 AM (verify Canvas timezone)
 
-**Status:** Phase 0 foundation scaffold; application implementation belongs to later phases.
+**Status:** Phase 0 complete. Phase 1 PostgreSQL implemented and locally verified. MongoDB, Redis, FastAPI integration, performance testing, and final deliverables remain in progress.
 
 ## Scope and architectural roles
 
@@ -106,11 +106,21 @@ Brandon's Python environment, dependencies, and database connections have passed
 
 ### Current implementation status
 
-The development environment is functional.
+**Phase 0 — COMPLETE:** Development environment, database connections, dependencies, architecture, and shared contracts were established and verified.
 
-The SQL schema, sample datasets, MongoDB operations, Redis application features, FastAPI endpoints, transaction service, and performance experiment are scheduled for later project phases.
+**Phase 1 — LOCALLY VERIFIED:** PostgreSQL contains seven relational tables, integrity constraints, indexes, the approved synthetic dataset, all eight required SQL queries, and the atomic ticket-purchase service. The purchase test suite passed all ten tests on a freshly seeded test database. The ER diagram and SQL evidence are stored in the repository.
 
-Do not treat database connectivity as evidence that these application features are implemented.
+**Phase 2 — MongoDB:** Owned by Brandon; implementation status is maintained separately.
+
+**Phase 3 — Redis:** Not yet implemented.
+
+**Phase 4 — FastAPI integration:** Not yet verified.
+
+**Phase 5 — Performance experiment:** Not yet implemented.
+
+**Phases 6–7 — Final report and presentation:** Pending.
+
+See `docs/phase1_verification.md` for the PostgreSQL implementation details, recorded results, reproduction procedure, and limitations.
 
 ## Repository conventions
 
@@ -125,7 +135,9 @@ Do not treat database connectivity as evidence that these application features a
 
 ## Pending work and limits
 
-This starter does **not** include the SQL schema/seeds/queries, MongoDB CRUD, Redis helpers, API endpoints, benchmark, report, or validated results. Owners must implement and verify those in their respective later phases. The initial event IDs and API shape must be explicitly accepted by both developers.
+The PostgreSQL Phase 1 implementation is available in `sql/` and `purchase/`. Remaining application work includes MongoDB, Redis, FastAPI integration, the caching performance experiment, the final report, and the presentation.
+
+Payments are simulated. Cross-database integration and Redis cache invalidation are handled in later phases.
 
 ## Starting and stopping the development environment
 

@@ -1,0 +1,31 @@
+psql:<stdin>:81: NOTICE:  PASS: seed counts, event IDs, stock, totals, payments, integrity
+DO
+    entity    | n
+--------------+----
+ users        | 12
+ venues       |  5
+ events       | 15
+ ticket_types | 30
+ orders       | 45
+ order_items  | 60
+ payments     | 45
+(7 rows)
+
+ event_id |     category     |             title
+----------+------------------+--------------------------------
+      101 | conference       | AI and Data Futures Conference
+      102 | concert          | Winter Lights Concert
+      103 | sporting_event   | University Basketball Showcase
+      104 | university_event | Campus Research Expo
+      105 | workshop         | Practical Python Workshop
+      106 | community_event  | Neighborhood Makers Fair
+      107 | concert          | Jazz Under the Stars
+      108 | conference       | Cloud Systems Symposium
+      109 | workshop         | Data Visualization Lab
+      110 | sporting_event   | Community Soccer Cup
+      111 | university_event | Student Innovation Day
+      112 | community_event  | City Culture Celebration
+      113 | concert          | Acoustic Evening
+      114 | conference       | Responsible AI Forum
+      115 | workshop         | Intro to Robotics Workshop
+(15 rows)
