@@ -2,10 +2,10 @@
 
 **Project:** COMP 642 Online Event and Ticketing System
 **Owner:** Phone
-**Verification date:** 11-24-26
+**Verification date:** November 26, 2026
 **Environment:** Ubuntu WSL 2, Docker Compose, Python 3.12.3, PostgreSQL 17.12
-**Git commit:** [Enter Phase 1 commit hash after committing]
-**Status:** LOCALLY VERIFIED — GitHub integration and teammate handoff pending.
+**Initial Phase 1 commit:** `8df9282`
+**Status:** LOCALLY REVERIFIED AFTER EVENT ALIGNMENT — Brandon review and merge pending.
 
 ## 1. Requirements and Sources
 
@@ -63,6 +63,22 @@ Evidence: `results/evidence/sql/verify.txt`
 
 All sample records are synthetic.
 
+### Event Catalog Alignment — November 26, 2026
+
+The original shared contract established the 15 event IDs and six categories but did not specify individual event titles.
+
+To resolve the integration mismatch, PostgreSQL event titles were revised to align with the event concepts in Brandon's uploaded MongoDB sample documents.
+
+The revised titles are stored in `sql/seed.sql`.
+
+Event 107's start time was updated to `2027-01-08 21:00:00+00`, corresponding to 1:00 PM Pacific on January 8, 2027.
+
+For the existing local development database, `sql/align_event_catalog.sql` applies the corresponding updates without changing event IDs, categories, ticket types, inventory, users, orders, or payments.
+
+The updated database contains all 15 approved events, and `sql/verify.sql` passed after the alignment.
+
+The final MongoDB document integration and review-user references still require coordination with Brandon.
+
 ## 4. SQL Query Verification
 
 Eight required queries were implemented in `sql/queries.sql`.
@@ -110,6 +126,18 @@ For event 101, General Admission inventory was verified as:
 
 120 capacity − 6 sold = **114 remaining**.
 
+The November 26 event-catalog correction did not modify transaction amounts or inventory.
+
+Independent checks against the freshly seeded test database confirmed:
+
+- Total paid tickets sold: 105.
+- Total successful simulated payment revenue: $7,650.00.
+- Event 101 General Admission: capacity 120, sold 6, remaining 114.
+
+After the automated purchase tests, the isolated test database contained 47 orders, 62 order items, and 47 payments.
+
+The main development database remained at 45 orders, 60 order items, and 45 payments.
+
 ## 6. Transaction Implementation
 
 The purchasing service is implemented in `purchase/service.py`.
@@ -139,7 +167,7 @@ Prices and inventory are obtained directly from PostgreSQL, not Redis.
 
 Ten integration tests passed during the final recorded clean test run:
 
-**10 passed in 0.39s**
+**10 passed in 0.44s**
 
 The tests cover successful purchases, insufficient inventory, invalid users and events, incorrect ticket types, invalid quantities, failure-induced rollback, concurrent purchasing, event-ID contract consistency, and foreign-key protection.
 
@@ -247,24 +275,38 @@ The purchase service commits PostgreSQL changes before returning success.
 
 During later FastAPI/Redis integration, the affected event-detail cache must be invalidated after a successful purchase commit.
 
-**GitHub pull request:** [Add actual link]
-**Brandon review:** Pending
-**Merge commit:** [Add after merge]
+**GitHub pull request:** https://github.com/P-KL20/comp642-event-ticketing/pull/2
+
+**Initial Phase 1 commit:** `8df9282`
+
+**Event-alignment updates:** Locally reverified November 26, 2026. Updated source and verification evidence are included with the Phase 1 branch changes.
+
+**Brandon review:** Pending.
+
+**Merge:** Pending.
 
 ## 13. Phase 1 Acceptance
 
-- [x] Seven relational tables implemented.
-- [x] Primary keys, foreign keys, constraints, and indexes verified.
-- [x] One-to-many and many-to-many relationships represented.
-- [x] Approved event IDs and categories validated.
-- [x] Sample data and integrity checks passed.
-- [x] Eight SQL queries executed and results archived.
-- [x] Transaction commit and rollback tested.
-- [x] Concurrency protection verified.
-- [x] Main database isolated from purchase tests.
-- [x] Editable ER diagram opened and confirmed.
-- [x] README updated.
-- [ ] Final GitHub changes committed and reviewed.
-- [ ] Brandon handoff accepted.
+### Local PostgreSQL acceptance
 
-**Final status:** Locally verified. Mark Phase 1 COMPLETE after the remaining acceptance items are confirmed.
+- [x] Seven relational tables implemented.
+- [x] Required keys, constraints, relationships, and indexes verified.
+- [x] Complete relational ER diagram created.
+- [x] Approved event IDs and categories validated.
+- [x] Event catalog revised to align with uploaded MongoDB concepts.
+- [x] Revised sample data and integrity checks passed.
+- [x] Eight SQL queries executed and archived.
+- [x] Independent revenue and inventory checks passed.
+- [x] Purchase commit, rollback, and concurrency tests passed.
+- [x] Main database was isolated from purchase tests.
+- [x] Main event catalog was updated and reverified.
+
+### Documentation and team handoff
+
+- [x] README updated with current verification status and reproduction steps.
+- [x] Latest PostgreSQL changes committed and pushed to PR #2.
+- [ ] Brandon reviewed and approved the updated PR.
+- [ ] Final PostgreSQL and MongoDB user references confirmed.
+- [ ] Phase 1 PR merged into main.
+
+**Status:** PostgreSQL locally reverified. Team review and integration handoff pending.

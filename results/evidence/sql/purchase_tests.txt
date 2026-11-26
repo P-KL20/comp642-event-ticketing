@@ -16,4 +16,4 @@ purchase/tests/test_service.py::test_invalid_quantities_rejected_without_write P
 purchase/tests/test_service.py::test_approved_event_id_and_category_manifest_matches_sql PASSED [ 90%]
 purchase/tests/test_service.py::test_database_prevents_cross_event_order_item PASSED [100%]
 
-============================== 10 passed in 0.39s ==============================
+============================== 10 passed in 0.44s ==============================

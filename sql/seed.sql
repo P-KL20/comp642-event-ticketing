@@ -26,20 +26,20 @@ INSERT INTO venues (venue_id, name, address, city, capacity) VALUES
 -- event_id, venue_id, title, category, start_time (UTC), status
 INSERT INTO events (event_id, venue_id, title, category, start_time, status) VALUES
 (101, 1, 'AI and Data Futures Conference', 'conference', '2026-12-15 18:00+00', 'published'),
-(102, 2, 'Winter Lights Concert', 'concert', '2026-12-16 03:00+00', 'published'),
+(102, 2, 'Rock and Indie Live Concert', 'concert', '2026-12-16 03:00+00', 'published'),
 (103, 3, 'University Basketball Showcase', 'sporting_event', '2026-12-18 02:00+00', 'published'),
 (104, 4, 'Campus Research Expo', 'university_event', '2026-12-19 17:00+00', 'published'),
-(105, 5, 'Practical Python Workshop', 'workshop', '2026-12-20 18:00+00', 'published'),
-(106, 1, 'Neighborhood Makers Fair', 'community_event', '2026-12-21 18:00+00', 'published'),
-(107, 2, 'Jazz Under the Stars', 'concert', '2027-01-08 03:00+00', 'published'),
-(108, 3, 'Cloud Systems Symposium', 'conference', '2027-01-10 18:00+00', 'published'),
-(109, 4, 'Data Visualization Lab', 'workshop', '2027-01-12 18:00+00', 'published'),
-(110, 5, 'Community Soccer Cup', 'sporting_event', '2027-01-16 18:00+00', 'published'),
-(111, 1, 'Student Innovation Day', 'university_event', '2027-01-20 18:00+00', 'published'),
-(112, 2, 'City Culture Celebration', 'community_event', '2027-01-23 18:00+00', 'published'),
+(105, 5, 'Python Math Education Workshop', 'workshop', '2026-12-20 18:00+00', 'published'),
+(106, 1, 'Neighborhood Park Cleanup and Recycling Day', 'community_event', '2026-12-21 18:00+00', 'published'),
+(107, 2, 'Daytime Pop and Dance Festival', 'concert', '2027-01-08 21:00+00', 'published'),
+(108, 3, 'Cybersecurity and Data Privacy Conference', 'conference', '2027-01-10 18:00+00', 'published'),
+(109, 4, 'Digital Music Production Workshop', 'workshop', '2027-01-12 18:00+00', 'published'),
+(110, 5, 'University Volleyball Invitational', 'sporting_event', '2027-01-16 18:00+00', 'published'),
+(111, 1, 'Campus Career Fair', 'university_event', '2027-01-20 18:00+00', 'published'),
+(112, 2, 'Community Food Drive', 'community_event', '2027-01-23 18:00+00', 'published'),
 (113, 3, 'Acoustic Evening', 'concert', '2027-02-02 03:00+00', 'published'),
-(114, 4, 'Responsible AI Forum', 'conference', '2027-02-06 18:00+00', 'published'),
-(115, 5, 'Intro to Robotics Workshop', 'workshop', '2027-02-10 18:00+00', 'published');
+(114, 4, 'Sustainable Engineering and Clean Energy Conference', 'conference', '2027-02-06 18:00+00', 'published'),
+(115, 5, 'Python Web API Development Workshop', 'workshop', '2027-02-10 18:00+00', 'published');
 
 -- Two ticket types for each event: ID 1011/1012 through 1151/1152.
 -- Event 102 General Admission and event 103 VIP have deliberately tight stock.
