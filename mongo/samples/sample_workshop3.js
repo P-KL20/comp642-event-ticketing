@@ -27,8 +27,15 @@ const workshop3 = {
   "reviews": []
 };
 
+// Separate reviews so existing reviews are kept when sample content is corrected
+const { reviews: workshop3Reviews, ...workshop3Content} = workshop3;
+
+// Always apply the latest sample content, but only seed reviews on first insert
 db.event_content.updateOne(
   { eventId: workshop3.eventId},
-  { $setOnInsert: workshop3},
+  {
+    $set: workshop3Content,
+    $setOnInsert: { reviews: workshop3Reviews}
+  },
   { upsert: true}
 );

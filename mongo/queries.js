@@ -97,13 +97,13 @@ printjson(familyFriendlyConcerts);
 
 ////
 
- print("\nQuery 8: Find events user 204 rated 4 or higher");
+ print("\nQuery 8: Find events user 7 rated 4 or higher");
 
 const userFavorites = db.event_content.find(
   {
     reviews: {
       $elemMatch: {
-        userId: 204,
+        userId: 7,
         rating: { $gte: 4}
       }
     }

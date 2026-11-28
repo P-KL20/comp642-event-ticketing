@@ -10,15 +10,22 @@ const concert = {
 
   reviews: [
     {
-      userId: 204,
+      userId: 2,
       rating: 4,
       comment: "Great performances and venue organization"
     }
   ]
 };
 
+// Separate reviews so existing reviews are kept when sample content is corrected
+const { reviews: concertReviews, ...concertContent} = concert;
+
+// Always apply the latest sample content, but only seed reviews on first insert
 db.event_content.updateOne(
   { eventId: concert.eventId},
-  { $setOnInsert: concert},
+  {
+    $set: concertContent,
+    $setOnInsert: { reviews: concertReviews}
+  },
   { upsert: true}
 );

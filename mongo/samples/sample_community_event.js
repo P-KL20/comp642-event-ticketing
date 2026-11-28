@@ -24,8 +24,15 @@ const communityEvent = {
   "reviews": []
 };
 
+// Separate reviews so existing reviews are kept when sample content is corrected
+const { reviews: communityEventReviews, ...communityEventContent} = communityEvent;
+
+// Always apply the latest sample content, but only seed reviews on first insert
 db.event_content.updateOne(
   { eventId: communityEvent.eventId},
-  { $setOnInsert: communityEvent},
+  {
+    $set: communityEventContent,
+    $setOnInsert: { reviews: communityEventReviews}
+  },
   { upsert: true}
 );

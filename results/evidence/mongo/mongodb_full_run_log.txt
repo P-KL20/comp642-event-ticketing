@@ -8,13 +8,13 @@ true
 Loading sample events
 [
   {
-    _id: ObjectId('6b05f944d537a191035176c4'),
+    _id: ObjectId('6b0a1e5f14e931c081eb209f'),
     eventId: 101,
     description: 'A conference about AI and data science.',
     eventType: 'conference',
     reviews: [
       {
-        userId: 204,
+        userId: 7,
         rating: 5,
         comment: 'Excellent presentations. I learned alot of new information.'
       }
@@ -43,7 +43,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176c5'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a0'),
     eventId: 102,
     ageRestriction: 18,
     description: 'An evening of live rock and alternative music.',
@@ -60,7 +60,7 @@ Loading sample events
     ],
     reviews: [
       {
-        userId: 204,
+        userId: 2,
         rating: 4,
         comment: 'Great performances and venue organization'
       }
@@ -72,7 +72,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176c6'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a1'),
     eventId: 103,
     competition: {
       name: 'University Basketball League',
@@ -99,7 +99,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176c7'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a2'),
     eventId: 104,
     activities: [
       'Poster presentations',
@@ -122,7 +122,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176c8'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a3'),
     eventId: 105,
     description: 'An introductory workshop on using Python to create math educational tools',
     eventType: 'workshop',
@@ -145,7 +145,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176c9'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a4'),
     eventId: 106,
     activities: [
       'Litter collection',
@@ -171,7 +171,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176ca'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a5'),
     eventId: 107,
     ageRestriction: 5,
     description: 'An daytime festival of alternative pop and dance music.',
@@ -190,7 +190,7 @@ Loading sample events
     ],
     reviews: [
       {
-        userId: 204,
+        userId: 7,
         rating: 5,
         comment: 'Amazing vibe and people! Great sound and viewing areas.'
       }
@@ -204,7 +204,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176cb'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a6'),
     eventId: 108,
     description: 'A conference on cybersecurity and data privacy.',
     eventType: 'conference',
@@ -236,7 +236,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176cc'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a7'),
     eventId: 109,
     description: 'A hands-on introduction to digital music production.',
     eventType: 'workshop',
@@ -263,7 +263,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176cd'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a8'),
     eventId: 110,
     competition: {
       name: 'University Volleyball Invitational',
@@ -290,7 +290,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176ce'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a9'),
     eventId: 111,
     audience: [
       'Students',
@@ -322,7 +322,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176cf'),
+    _id: ObjectId('6b0a1e6014e931c081eb20aa'),
     eventId: 112,
     acceptedDonations: [
       'Canned vegetables',
@@ -347,7 +347,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176d0'),
+    _id: ObjectId('6b0a1e6014e931c081eb20ab'),
     eventId: 113,
     ageRestriction: 0,
     description: 'An evening of acoustic folk and jazz performances.',
@@ -369,7 +369,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176d1'),
+    _id: ObjectId('6b0a1e6014e931c081eb20ac'),
     eventId: 114,
     description: 'A conference on sustainable engineering and clean energy.',
     eventType: 'conference',
@@ -402,7 +402,7 @@ Loading sample events
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176d2'),
+    _id: ObjectId('6b0a1e6014e931c081eb20ad'),
     eventId: 115,
     description: 'A beginner workshop on building web APIs with Python.',
     eventType: 'workshop',
@@ -459,13 +459,13 @@ Running queries
 Query 1: Find events tagged AI
 [
   {
-    _id: ObjectId('6b05f944d537a191035176c4'),
+    _id: ObjectId('6b0a1e5f14e931c081eb209f'),
     eventId: 101,
     description: 'A conference about AI and data science.',
     eventType: 'conference',
     reviews: [
       {
-        userId: 204,
+        userId: 7,
         rating: 5,
         comment: 'Excellent presentations. I learned alot of new information.'
       }
@@ -521,7 +521,7 @@ Query 3: Find events with review of 4 or higher
     eventType: 'conference',
     reviews: [
       {
-        userId: 204,
+        userId: 7,
         rating: 5,
         comment: 'Excellent presentations. I learned alot of new information.'
       }
@@ -532,7 +532,7 @@ Query 3: Find events with review of 4 or higher
     eventType: 'concert',
     reviews: [
       {
-        userId: 204,
+        userId: 2,
         rating: 4,
         comment: 'Great performances and venue organization'
       }
@@ -543,7 +543,7 @@ Query 3: Find events with review of 4 or higher
     eventType: 'concert',
     reviews: [
       {
-        userId: 204,
+        userId: 7,
         rating: 5,
         comment: 'Amazing vibe and people! Great sound and viewing areas.'
       }
@@ -638,27 +638,16 @@ Query 7: Find concerts with a minimum age of 13 or below
   }
 ]
 
-Query 8: Find events user 204 rated 4 or higher
+Query 8: Find events user 7 rated 4 or higher
 [
   {
     eventId: 101,
     eventType: 'conference',
     reviews: [
       {
-        userId: 204,
+        userId: 7,
         rating: 5,
         comment: 'Excellent presentations. I learned alot of new information.'
-      }
-    ]
-  },
-  {
-    eventId: 102,
-    eventType: 'concert',
-    reviews: [
-      {
-        userId: 204,
-        rating: 4,
-        comment: 'Great performances and venue organization'
       }
     ]
   },
@@ -667,7 +656,7 @@ Query 8: Find events user 204 rated 4 or higher
     eventType: 'concert',
     reviews: [
       {
-        userId: 204,
+        userId: 7,
         rating: 5,
         comment: 'Amazing vibe and people! Great sound and viewing areas.'
       }
@@ -680,13 +669,13 @@ Update: Modify conference 101's description
 
 Before:
 {
-  _id: ObjectId('6b05f944d537a191035176c4'),
+  _id: ObjectId('6b0a1e5f14e931c081eb209f'),
   eventId: 101,
   description: 'A conference about AI and data science.',
   eventType: 'conference',
   reviews: [
     {
-      userId: 204,
+      userId: 7,
       rating: 5,
       comment: 'Excellent presentations. I learned alot of new information.'
     }
@@ -715,15 +704,24 @@ Before:
   ]
 }
 
+Update result:
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
 After:
 {
-  _id: ObjectId('6b05f944d537a191035176c4'),
+  _id: ObjectId('6b0a1e5f14e931c081eb209f'),
   eventId: 101,
   description: 'A conference exploring AI and data science, and upcoming applications in industry.',
   eventType: 'conference',
   reviews: [
     {
-      userId: 204,
+      userId: 7,
       rating: 5,
       comment: 'Excellent presentations. I learned alot of new information.'
     }
@@ -752,44 +750,72 @@ After:
   ]
 }
 
-Deleting an event
+UPDATE: Append a review to conference 101 with $push
 
-DELETE: Remove festival 107
-
-Before deletion:
+Reviews before:
 {
-  _id: ObjectId('6b05f944d537a191035176ca'),
-  eventId: 107,
-  ageRestriction: 5,
-  description: 'An daytime festival of alternative pop and dance music.',
-  eventType: 'concert',
-  genres: [
-    'Pop',
-    'Dance',
-    'Alternative'
-  ],
-  performers: [
-    'Artist A',
-    'Artist B',
-    'Band C',
-    'Band D',
-    'DJ E'
-  ],
+  eventId: 101,
   reviews: [
     {
-      userId: 204,
+      userId: 7,
       rating: 5,
-      comment: 'Amazing vibe and people! Great sound and viewing areas.'
+      comment: 'Excellent presentations. I learned alot of new information.'
     }
-  ],
-  tags: [
-    'Live Music',
-    'Festival',
-    'Pop',
-    'Dance',
-    'Alternative'
   ]
 }
+
+Push result:
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+Reviews after:
+{
+  eventId: 101,
+  reviews: [
+    {
+      userId: 7,
+      rating: 5,
+      comment: 'Excellent presentations. I learned alot of new information.'
+    },
+    {
+      userId: 4,
+      rating: 5,
+      comment: 'Excellent speakers and well-organized sessions'
+    }
+  ]
+}
+
+Inserting and deleting a temporary event
+
+INSERT: Add temporary event999with insertOne()
+
+Insert result:
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b0a1e600c490665dcc50788')
+}
+
+Inserted document:
+{
+  _id: ObjectId('6b0a1e600c490665dcc50788'),
+  eventId: 999,
+  eventType: 'workshop',
+  description: 'Temporary event to demonstrate insertOne() and deleteOne()',
+  tags: [
+    'Demo',
+    'Temporary'
+  ],
+  reviews: []
+}
+
+Document count with temp event: 16
+
+DELETE: Remove temporary event 999
 
 Deletion result:
 {
@@ -797,21 +823,28 @@ Deletion result:
   deletedCount: 1
 }
 
-After deletion:
+After deletion (should be null):
 null
+
+Document count after deletion: 15
 
 Final documents
 [
   {
-    _id: ObjectId('6b05f944d537a191035176c4'),
+    _id: ObjectId('6b0a1e5f14e931c081eb209f'),
     eventId: 101,
     description: 'A conference exploring AI and data science, and upcoming applications in industry.',
     eventType: 'conference',
     reviews: [
       {
-        userId: 204,
+        userId: 7,
         rating: 5,
         comment: 'Excellent presentations. I learned alot of new information.'
+      },
+      {
+        userId: 4,
+        rating: 5,
+        comment: 'Excellent speakers and well-organized sessions'
       }
     ],
     schedule: [
@@ -838,7 +871,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176c5'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a0'),
     eventId: 102,
     ageRestriction: 18,
     description: 'An evening of live rock and alternative music.',
@@ -855,7 +888,7 @@ Final documents
     ],
     reviews: [
       {
-        userId: 204,
+        userId: 2,
         rating: 4,
         comment: 'Great performances and venue organization'
       }
@@ -867,7 +900,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176c6'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a1'),
     eventId: 103,
     competition: {
       name: 'University Basketball League',
@@ -894,7 +927,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176c7'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a2'),
     eventId: 104,
     activities: [
       'Poster presentations',
@@ -917,7 +950,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176c8'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a3'),
     eventId: 105,
     description: 'An introductory workshop on using Python to create math educational tools',
     eventType: 'workshop',
@@ -940,7 +973,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176c9'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a4'),
     eventId: 106,
     activities: [
       'Litter collection',
@@ -966,7 +999,40 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176cb'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a5'),
+    eventId: 107,
+    ageRestriction: 5,
+    description: 'An daytime festival of alternative pop and dance music.',
+    eventType: 'concert',
+    genres: [
+      'Pop',
+      'Dance',
+      'Alternative'
+    ],
+    performers: [
+      'Artist A',
+      'Artist B',
+      'Band C',
+      'Band D',
+      'DJ E'
+    ],
+    reviews: [
+      {
+        userId: 7,
+        rating: 5,
+        comment: 'Amazing vibe and people! Great sound and viewing areas.'
+      }
+    ],
+    tags: [
+      'Live Music',
+      'Festival',
+      'Pop',
+      'Dance',
+      'Alternative'
+    ]
+  },
+  {
+    _id: ObjectId('6b0a1e6014e931c081eb20a6'),
     eventId: 108,
     description: 'A conference on cybersecurity and data privacy.',
     eventType: 'conference',
@@ -998,7 +1064,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176cc'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a7'),
     eventId: 109,
     description: 'A hands-on introduction to digital music production.',
     eventType: 'workshop',
@@ -1025,7 +1091,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176cd'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a8'),
     eventId: 110,
     competition: {
       name: 'University Volleyball Invitational',
@@ -1052,7 +1118,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176ce'),
+    _id: ObjectId('6b0a1e6014e931c081eb20a9'),
     eventId: 111,
     audience: [
       'Students',
@@ -1084,7 +1150,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176cf'),
+    _id: ObjectId('6b0a1e6014e931c081eb20aa'),
     eventId: 112,
     acceptedDonations: [
       'Canned vegetables',
@@ -1109,7 +1175,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176d0'),
+    _id: ObjectId('6b0a1e6014e931c081eb20ab'),
     eventId: 113,
     ageRestriction: 0,
     description: 'An evening of acoustic folk and jazz performances.',
@@ -1131,7 +1197,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176d1'),
+    _id: ObjectId('6b0a1e6014e931c081eb20ac'),
     eventId: 114,
     description: 'A conference on sustainable engineering and clean energy.',
     eventType: 'conference',
@@ -1164,7 +1230,7 @@ Final documents
     ]
   },
   {
-    _id: ObjectId('6b05f944d537a191035176d2'),
+    _id: ObjectId('6b0a1e6014e931c081eb20ad'),
     eventId: 115,
     description: 'A beginner workshop on building web APIs with Python.',
     eventType: 'workshop',
@@ -1193,3 +1259,6 @@ Final documents
     ]
   }
 ]
+
+Verifying ticketing.event_content was not modified
+ticketing.event_content document count: 15

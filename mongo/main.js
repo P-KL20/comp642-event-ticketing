@@ -20,8 +20,12 @@ load("./queries.js");
 print("\nUpdating an event");
 load("./update.js");
 
-print("\nDeleting an event");
-load("./delete.js");
+print("\nInserting and deleting a temporary event");
+load("./insert_delete.js"); // mod from separate operations
 
 print("\nFinal documents");
 printjson(db.event_content.find().sort({ eventId: 1 }).toArray());
+
+print("\nVerifying ticketing.event_content was not modified");
+const count = db.getSiblingDB("ticketing").event_content.countDocuments();
+print("ticketing.event_content document count: " + count); // should be 15 documents
