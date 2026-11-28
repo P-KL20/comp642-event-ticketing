@@ -4,7 +4,7 @@
 
 **Due:** December 4, 2026, 8:00 AM (verify Canvas timezone)
 
-**Status:** Phase 0 foundation scaffold; application implementation belongs to later phases.
+**Status:** Phase 0 complete. Phase 1 PostgreSQL locally reverified on November 26, 2026, after event-catalog alignment with MongoDB sample concepts. Final teammate review and merge remain pending. Redis, FastAPI integration, performance testing, and final deliverables are still in progress.
 
 ## Scope and architectural roles
 
@@ -106,11 +106,53 @@ Brandon's Python environment, dependencies, and database connections have passed
 
 ### Current implementation status
 
-The development environment is functional.
+**Phase 0 — COMPLETE:** Development environment, database connections, dependencies, architecture, and shared contracts were established and verified.
 
-The SQL schema, sample datasets, MongoDB operations, Redis application features, FastAPI endpoints, transaction service, and performance experiment are scheduled for later project phases.
+**Phase 1 — LOCALLY REVERIFIED:** PostgreSQL contains seven required relational tables, integrity constraints, indexes, the agreed synthetic event IDs/categories, revised event titles, all eight required SQL queries, and the atomic ticket-purchase service. All ten automated purchase tests passed on a freshly seeded isolated test database on November 26, 2026. The main PostgreSQL event catalog has also been updated and reverified. Teammate review and PR merge are pending.
 
-Do not treat database connectivity as evidence that these application features are implemented.
+**Phase 2 — MongoDB:** Owned by Brandon; implementation status is maintained separately.
+
+**Phase 3 — Redis:** Not yet implemented.
+
+**Phase 4 — FastAPI integration:** Not yet verified.
+
+**Phase 5 — Performance experiment:** Not yet implemented.
+
+**Phases 6–7 — Final report and presentation:** Pending.
+
+See `docs/phase1_verification.md` for the PostgreSQL implementation details, recorded results, reproduction procedure, and limitations.
+
+### Reproduce PostgreSQL Phase 1 verification
+
+Run these commands from the project root in WSL Ubuntu with Docker Desktop running.
+
+These commands recreate only `ticketing_phase1_test`. Do not reset the main `ticketing` database.
+
+```bash
+docker compose up -d
+
+docker compose exec -T postgres dropdb --if-exists -U ticketapp ticketing_phase1_test
+docker compose exec -T postgres createdb -U ticketapp ticketing_phase1_test
+
+docker compose exec -T postgres psql -X -U ticketapp -d ticketing_phase1_test -v ON_ERROR_STOP=1 -1 -f - < sql/schema.sql
+
+docker compose exec -T postgres psql -X -U ticketapp -d ticketing_phase1_test -v ON_ERROR_STOP=1 -1 -f - < sql/seed.sql
+
+docker compose exec -T postgres psql -X -U ticketapp -d ticketing_phase1_test -v ON_ERROR_STOP=1 -f - < sql/verify.sql
+
+docker compose exec -T postgres psql -X -U ticketapp -d ticketing_phase1_test -v ON_ERROR_STOP=1 -f - < sql/queries.sql
+
+source .venv/bin/activate
+python -m pytest -v purchase/tests
+```
+
+The purchase tests modify the isolated test database. Recreate and reseed it before repeating the full test suite.
+
+The main `ticketing` database must not be reset for automated purchase testing.
+
+Recorded evidence is available in `results/evidence/sql/`.
+
+The file `sql/align_event_catalog.sql` updates an existing local development database and is not required for a fresh database created from `sql/seed.sql`.
 
 ## Repository conventions
 
@@ -125,7 +167,9 @@ Do not treat database connectivity as evidence that these application features a
 
 ## Pending work and limits
 
-This starter does **not** include the SQL schema/seeds/queries, MongoDB CRUD, Redis helpers, API endpoints, benchmark, report, or validated results. Owners must implement and verify those in their respective later phases. The initial event IDs and API shape must be explicitly accepted by both developers.
+The PostgreSQL Phase 1 implementation is available in `sql/` and `purchase/`. Remaining application work includes MongoDB, Redis, FastAPI integration, the caching performance experiment, the final report, and the presentation.
+
+Payments are simulated. Cross-database integration and Redis cache invalidation are handled in later phases.
 
 ## Starting and stopping the development environment
 

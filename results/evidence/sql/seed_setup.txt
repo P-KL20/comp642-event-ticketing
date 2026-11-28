@@ -1,0 +1,40 @@
+INSERT 0 12
+INSERT 0 5
+INSERT 0 15
+INSERT 0 30
+INSERT 0 45
+INSERT 0 45
+INSERT 0 15
+UPDATE 45
+UPDATE 30
+INSERT 0 45
+ setval 
+--------
+     12
+(1 row)
+
+ setval 
+--------
+      5
+(1 row)
+
+ setval 
+--------
+   1152
+(1 row)
+
+ setval 
+--------
+   1045
+(1 row)
+
+ setval 
+--------
+   3045
+(1 row)
+
+ setval 
+--------
+   3045
+(1 row)
+
