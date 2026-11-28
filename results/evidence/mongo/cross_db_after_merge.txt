@@ -1,0 +1,20 @@
+PASS: Manifest has 15 unique event IDs
+PASS: PostgreSQL event IDs/categories match manifest
+PASS: MongoDB has 15 event_content documents
+PASS: MongoDB event IDs are integers
+PASS: MongoDB event IDs/types match PostgreSQL and manifest
+PASS: Core MongoDB fields and age restriction types are valid
+PASS: All MongoDB reviews refer to existing PostgreSQL users, with valid ratings
+PASS: Unique eventId index exists
+PASS: M01: AI tag returns expected IDs [101] (actual [101])
+PASS: M02: Maria Chen speaker returns expected IDs [101] (actual [101])
+PASS: M03: rating at least 4 returns expected IDs [101, 102, 107] (actual [101, 102, 107])
+PASS: M04: Indie concerts returns expected IDs [102] (actual [102])
+PASS: M05: AI or Python tag returns expected IDs [101, 105, 115] (actual [101, 105, 115])
+PASS: M06: Matadors home basketball returns expected IDs [103] (actual [103])
+PASS: M07: concerts with age restriction <= 13 returns expected IDs [107, 113] (actual [107, 113])
+PASS: M08: user 7 rating at least 4 returns expected IDs [101, 107] (actual [101, 107])
+PASS: service_demo CRUD changes did not affect ticketing
+
+PASS: COMP 642 Phase 1/2 cross-database baseline audit
+NOTE: FastAPI, Redis behavior and eventual cross-database writes are Phase 3/4 checks.

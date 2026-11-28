@@ -1,4 +1,3 @@
-
 ### 1. Start MongoDB (from repo root)
 
 ```bash
@@ -66,3 +65,56 @@ Edit the sample file and rerun step 2. Changed fields get updated, and existing 
 | `insert_delete.js` | `insertOne` / `deleteOne` demo with a temp doc (`service_demo` only) |
 | `main.js` | Runs the full CRUD demo in `service_demo` |
 | `verify.js` | Checks `ticketing` and prints PASS/FAIL |
+
+## Alternative: Run mongosh inside Docker
+
+For a machine without mongosh installed on the host, start Docker Desktop and run these commands from the repository root.
+
+```bash
+docker compose up -d
+
+docker compose exec -T mongodb mkdir -p \
+  /tmp/comp642_phase12/mongo \
+  /tmp/comp642_phase12/contracts
+
+docker compose cp ./mongo/. \
+  mongodb:/tmp/comp642_phase12/mongo/
+
+docker compose cp ./contracts/seed_event_ids.json \
+  mongodb:/tmp/comp642_phase12/contracts/seed_event_ids.json
+```
+
+Run setup:
+
+```bash
+docker compose exec -T \
+  -w /tmp/comp642_phase12/mongo \
+  mongodb mongosh --quiet \
+  mongodb://127.0.0.1:27017/ticketing setup.js
+```
+
+Run the isolated CRUD demonstration:
+
+```bash
+docker compose exec -T \
+  -w /tmp/comp642_phase12/mongo \
+  mongodb mongosh --quiet \
+  mongodb://127.0.0.1:27017/service_demo main.js
+```
+
+Run MongoDB verification:
+
+```bash
+docker compose exec -T \
+  -w /tmp/comp642_phase12/mongo \
+  mongodb mongosh --quiet \
+  mongodb://127.0.0.1:27017/ticketing verify.js
+```
+
+Expected baseline: 15 event documents, 7 PASS results, no FAIL results. Inspect the output because verify.js prints failures rather than exiting nonzero for every failed assertion.
+
+The port is 27017 inside Docker. Port 27018 is the configured host mapping.
+
+The CRUD demo rebuilds service_demo.event_content, not the main ticketing.event_content collection.
+
+Temporary copied files must be recreated if the MongoDB container is replaced.

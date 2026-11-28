@@ -191,3 +191,4 @@ Schema validation with `$jsonSchema` could be added to enforce required fields a
 This is acceptable for 15 documents, but larger collections would need additional indexes on the fields used in queries.
 - **Removed fields are not deleted:** Running the setup script again updates fields that were changed in a sample file, but it does not remove fields that were deleted from the sample file.
 To remove a field, the collection must be dropped and the sample data loaded again.
+- An additional read-only cross-database audit was executed after merging both components. The audit confirmed that the 15 MongoDB event documents match PostgreSQL and the approved event manifest, validated review-user references against live PostgreSQL users, and checked the exact results of all eight MongoDB queries. Evidence is stored in results/evidence/mongo/cross_db_after_merge.txt.

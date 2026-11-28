@@ -1,0 +1,217 @@
+Running queries.js:
+Query 1: Find events tagged AI
+[
+  {
+    _id: ObjectId('6b0a2d47d00f60d7fadef592'),
+    eventId: 101,
+    description: 'A conference about AI and data science.',
+    eventType: 'conference',
+    reviews: [
+      {
+        userId: 7,
+        rating: 5,
+        comment: 'Excellent presentations. I learned alot of new information.'
+      }
+    ],
+    schedule: [
+      {
+        time: '09:00',
+        session: 'Opening Keynote',
+        room: 'Grand Ballroom'
+      }
+    ],
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'Generative AI',
+          'RAG',
+          'Agents'
+        ]
+      }
+    ],
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  }
+]
+
+Query 2: Find events with Maria Chen
+[
+  {
+    eventId: 101,
+    eventType: 'conference',
+    speakers: [
+      {
+        name: 'Maria Chen',
+        organization: 'TechAI',
+        topics: [
+          'Generative AI',
+          'RAG',
+          'Agents'
+        ]
+      }
+    ]
+  }
+]
+
+Query 3: Find events with review of 4 or higher
+[
+  {
+    eventId: 101,
+    eventType: 'conference',
+    reviews: [
+      {
+        userId: 7,
+        rating: 5,
+        comment: 'Excellent presentations. I learned alot of new information.'
+      }
+    ]
+  },
+  {
+    eventId: 102,
+    eventType: 'concert',
+    reviews: [
+      {
+        userId: 2,
+        rating: 4,
+        comment: 'Great performances and venue organization'
+      }
+    ]
+  },
+  {
+    eventId: 107,
+    eventType: 'concert',
+    reviews: [
+      {
+        userId: 7,
+        rating: 5,
+        comment: 'Amazing vibe and people! Great sound and viewing areas.'
+      }
+    ]
+  }
+]
+
+Query 4: Find Indie concerts:
+[
+  {
+    eventId: 102,
+    genres: [
+      'Rock',
+      'Alternative',
+      'Indie'
+    ],
+    performers: [
+      'Artist A',
+      'Artist B',
+      'Band C'
+    ]
+  }
+]
+
+Query 5: Find events tagged AI or Python
+[
+  {
+    eventId: 101,
+    eventType: 'conference',
+    tags: [
+      'AI',
+      'Data Science'
+    ]
+  },
+  {
+    eventId: 105,
+    eventType: 'workshop',
+    tags: [
+      'Python',
+      'K12 Education',
+      'Math'
+    ]
+  },
+  {
+    eventId: 115,
+    eventType: 'workshop',
+    tags: [
+      'Python',
+      'Web Development',
+      'APIs'
+    ]
+  }
+]
+Query 6: Find Matadors home basketball games
+[
+  {
+    eventId: 103,
+    sport: 'Basketball',
+    teams: [
+      {
+        name: 'Northridge Matadors',
+        role: 'home'
+      },
+      {
+        name: 'Fresno Bulldogs',
+        role: 'away'
+      }
+    ]
+  }
+]
+
+Query 7: Find concerts with a minimum age of 13 or below
+[
+  {
+    eventId: 107,
+    ageRestriction: 5,
+    performers: [
+      'Artist A',
+      'Artist B',
+      'Band C',
+      'Band D',
+      'DJ E'
+    ]
+  },
+  {
+    eventId: 113,
+    ageRestriction: 0,
+    performers: [
+      'The Cedar Trio',
+      'Maya Ellis'
+    ]
+  }
+]
+
+Query 8: Find events user 7 rated 4 or higher
+[
+  {
+    eventId: 101,
+    eventType: 'conference',
+    reviews: [
+      {
+        userId: 7,
+        rating: 5,
+        comment: 'Excellent presentations. I learned alot of new information.'
+      }
+    ]
+  },
+  {
+    eventId: 107,
+    eventType: 'concert',
+    reviews: [
+      {
+        userId: 7,
+        rating: 5,
+        comment: 'Amazing vibe and people! Great sound and viewing areas.'
+      }
+    ]
+  }
+]
+
+Verification results:
+PASS  ticketing.event_content has 15 documents
+PASS  No duplicate eventIds
+PASS  All eventIds and eventTypes match seed_event_ids.json
+PASS  Unique index on eventId exists
+PASS  All 8 queries return results
+PASS  All review userIds are valid
+PASS  CRUD demo changes are not in ticketing

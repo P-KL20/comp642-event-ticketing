@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/p-kl20/projects/comp642-event-ticketing/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/p-kl20/projects/comp642-event-ticketing
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+purchase/tests/test_service.py::test_successful_purchase_commits_everything PASSED [ 10%]
+purchase/tests/test_service.py::test_insufficient_inventory_rolls_back PASSED [ 20%]
+purchase/tests/test_service.py::test_invalid_user_does_not_write PASSED  [ 30%]
+purchase/tests/test_service.py::test_invalid_event_does_not_write PASSED [ 40%]
+purchase/tests/test_service.py::test_wrong_event_ticket_type_rolls_back PASSED [ 50%]
+purchase/tests/test_service.py::test_failure_before_payment_rolls_back_every_write PASSED [ 60%]
+purchase/tests/test_service.py::test_two_concurrent_buyers_do_not_oversell PASSED [ 70%]
+purchase/tests/test_service.py::test_invalid_quantities_rejected_without_write PASSED [ 80%]
+purchase/tests/test_service.py::test_approved_event_id_and_category_manifest_matches_sql PASSED [ 90%]
+purchase/tests/test_service.py::test_database_prevents_cross_event_order_item PASSED [100%]
+
+============================== 10 passed in 0.37s ==============================
