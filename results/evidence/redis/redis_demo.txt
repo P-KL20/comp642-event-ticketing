@@ -1,0 +1,10 @@
+PASS Redis PING, isolated DB 14 empty
+PASS MISS before population
+SOURCE = TEST FIXTURE (not a live database query)
+PASS cache populated with 120-second TTL (observed 120s)
+PASS HIT; payload equal to source fixture
+PASS ranked trending sorted set: [{'eventId': 103, 'views': 3}, {'eventId': 101, 'views': 2}, {'eventId': 102, 'views': 1}]
+PASS trending key has no TTL
+PASS invalidation removes cache only, not trending
+PASS short TTL expires and becomes a MISS
+PASS Phase 3 independent Redis demo
