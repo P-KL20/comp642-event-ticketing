@@ -1,0 +1,10 @@
+NAME                                 IMAGE         COMMAND                  SERVICE    CREATED      STATUS                   PORTS
+comp642-event-ticketing-mongodb-1    mongo:8       "docker-entrypoint.s…"   mongodb    7 days ago   Up 4 minutes (healthy)   127.0.0.1:27018->27017/tcp
+comp642-event-ticketing-postgres-1   postgres:17   "docker-entrypoint.s…"   postgres   6 days ago   Up 4 minutes (healthy)   127.0.0.1:5432->5432/tcp
+comp642-event-ticketing-redis-1      redis:7       "docker-entrypoint.s…"   redis      7 days ago   Up 4 minutes (healthy)   127.0.0.1:16379->6379/tcp
+PONG
+Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=69f2dd83f1b1edb9
+PASS: PostgreSQL connection and SELECT 1
+PASS: MongoDB connection and ping
+PASS: Redis connection and PING
+All three application-level connection checks passed.

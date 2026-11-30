@@ -4,7 +4,7 @@
 
 **Due:** December 4, 2026, 8:00 AM (verify Canvas timezone)
 
-**Status:** Phase 0 foundation complete. Phase 1 PostgreSQL and Phase 2 MongoDB passed independent local technical verification on the merged implementation. Both implementation pull requests are merged. Final documentation and teammate handoff acknowledgment are being closed. Redis services, FastAPI integration, performance testing, and final deliverables remain to be completed.
+**Status:** Phase 0 foundation, Phase 1 PostgreSQL, and Phase 2 MongoDB are complete and locally verified. Phase 3 Redis standalone services are implemented and locally verified (8/8 tests passed); GitHub handoff is being finalized. Phase 4 FastAPI integration, Phase 5 performance testing, and Phases 6–7 final deliverables remain pending.
 
 ## Scope and architectural roles
 
@@ -112,7 +112,21 @@ Brandon's Python environment, dependencies, and database connections have passed
 
 **Phase 2 — MongoDB: COMPLETE** Fifteen compatible MongoDB documents, eight verified queries, CRUD demonstration, unique index, seven original checks and independent cross-database audit passed. PR #1 merged.
 
-**Phase 3 — Redis:** Not yet implemented.
+**Phase 3 — Redis:** Standalone cache and trending services implemented and locally verified.
+
+Verified functionality:
+- JSON event cache with 120-second default TTL
+- Cache miss, population, hit and expiration
+- Per-event cache invalidation
+- Redis sorted-set popularity counters
+- Top-ten trending event retrieval
+- Automated Redis integration tests
+
+Evidence:
+- docs/phase3_verification.md
+- results/evidence/redis/
+
+FastAPI integration, real PostgreSQL/MongoDB event retrieval, and write-triggered invalidation remain Phase 4 tasks.
 
 **Phase 4 — FastAPI integration:** Not yet verified.
 
@@ -167,9 +181,11 @@ The file `sql/align_event_catalog.sql` updates an existing local development dat
 
 ## Pending work and limits
 
-The PostgreSQL Phase 1 and MongoDB Phase 2 implementations have passed their recorded local verification checks. Remaining implementation work includes Redis services, FastAPI cross-database integration, the caching performance experiment, the final report, and the presentation. Payments are simulated. Cache invalidation and integrated API behavior will be verified during later phases.
+The PostgreSQL Phase 1, MongoDB Phase 2, and standalone Redis Phase 3 implementations have passed their recorded local verification checks.
 
-Payments are simulated. Cross-database integration and Redis cache invalidation are handled in later phases.
+Remaining work includes FastAPI cross-database integration, write-triggered Redis invalidation, the caching performance experiment, the final report, and the presentation.
+
+Payments are simulated. Integrated API behavior must be verified in Phase 4 before claiming that the full application is complete.
 
 ## Starting and stopping the development environment
 

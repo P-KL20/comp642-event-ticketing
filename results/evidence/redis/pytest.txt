@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/p-kl20/projects/comp642-event-ticketing/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/p-kl20/projects/comp642-event-ticketing
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+redis_services/tests/test_redis_services.py::test_cache_miss_populate_hit_and_ttl PASSED [ 12%]
+redis_services/tests/test_redis_services.py::test_expiration PASSED      [ 25%]
+redis_services/tests/test_redis_services.py::test_invalidate_one_event_only PASSED [ 37%]
+redis_services/tests/test_redis_services.py::test_invalid_json_is_removed PASSED [ 50%]
+redis_services/tests/test_redis_services.py::test_trending_scores_and_order PASSED [ 62%]
+redis_services/tests/test_redis_services.py::test_top_ten_limit PASSED   [ 75%]
+redis_services/tests/test_redis_services.py::test_trending_unchanged_after_cache_invalidation PASSED [ 87%]
+redis_services/tests/test_redis_services.py::test_input_validation PASSED [100%]
+
+============================== 8 passed in 2.29s ===============================
