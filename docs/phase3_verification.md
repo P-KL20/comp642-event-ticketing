@@ -4,7 +4,7 @@
 **Owner:** Phone
 **Verification date:** November 30, 2026
 **Git branch:** `phase3-redis`
-**Pull request:** Record the PR number after creation.
+**Pull request:** #4
 
 ## 1. Scope and source requirements
 
