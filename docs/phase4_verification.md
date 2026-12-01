@@ -4,8 +4,8 @@
 **Owner:** Brandon
 **Verification date:** Nov. 30, 2026
 **Environment:** macOS, Docker Compose, Python 3.12.16. Exact versions: `results/evidence/api/server.txt`s
-**Branch / PR:** `api_integration`, PR #3
-**Status:** Integration implemented and locally verified on macOS;
+**Branch / PR:** `api_integration` (PR #3 merged; admin endpoints in a follow-up PR)
+**Status:** Integration implemented and locally verified on macOS (46/46 tests);
 Independent rerun by on WSL could be helpful
 
 ## 1. Scope
@@ -26,8 +26,18 @@ Uses Phone's `purchase_tickets()` and `redis_services` directly; no logic is dup
 | GET | `/users/{id}/orders` | PostgreSQL | Order history |
 | POST | `/orders` | PostgreSQL → Redis | Purchase (SQL transaction), invalidate cache |
 | GET | `/trending` (`?limit=`, max 10) | Redis + PostgreSQL | Top 10 trending events |
+| POST | `/admin/events` | PostgreSQL | Create event (default status `draft`) |
+| PATCH | `/admin/events/{id}` | PostgreSQL → Redis | Update title, venue, start time, status; invalidate cache |
+| POST | `/admin/events/{id}/ticket-types` | PostgreSQL → Redis | Add ticket type (`sold_count` 0); invalidate cache |
+| PATCH | `/admin/ticket-types/{id}` | PostgreSQL → Redis | Update name, price, capacity (never below sold); invalidate cache |
+| GET | `/admin/events/{id}/inventory` | PostgreSQL | Remaining inventory per ticket type (SQL Query 4) |
+| GET | `/admin/sales` (`?minRevenue=`) | PostgreSQL | Tickets sold and revenue per event (Queries 3, 5, 7) |
+| GET | `/admin/analytics` | PostgreSQL + Redis | Monthly revenue (Q8), top customers (Q6), most viewed events |
 
 Interactive documentation: `http://127.0.0.1:8000/docs`.
+
+Admin endpoints implement the administrator capabilities in the Application Scenario. 
+Event `category` is not editable because MongoDB `eventType` must match it, and `sold_count` is changed only by purchases.
 
 ## 3. Cross-database operation: `GET /events/{id}`
 
@@ -45,6 +55,7 @@ Hit and miss return identical bodies. The trending score is exposed through `/tr
 |---|---|
 | Invalidate after committed purchase | `POST /orders` invalidates only after `purchase_tickets()` returns (SQL COMMIT done) |
 | Invalidate after review write | `POST /events/{id}/reviews` invalidates after the MongoDB `$push` succeeds |
+| Invalidate after event/ticket-type change | Admin PATCH/POST invalidate only after the PostgreSQL statement commits (contract invariant 4) |
 | Unknown IDs never cached or counted | 404 returned before any cache write or trending increment |
 | Cache never authorizes purchases | Purchases read prices/inventory from PostgreSQL with row locks |
 
@@ -65,12 +76,14 @@ bash scripts/reset_api_test_db.sh
 python -m pytest -v tests
 ```
 
-**Result: 31 passed.** Evidence: `results/evidence/api/pytest.txt`
+**Result: 46 passed.** Evidence: `results/evidence/api/pytest.txt`
 
 Isolation: PostgreSQL and MongoDB `ticketing_api_test`; Redis logical DB 13 (Phone's tests use 14/15), cleared before each test. Main `ticketing` data is never touched.
 
 - `tests/test_api.py` (17): all endpoints, validation, purchase success, rollback on insufficient inventory, reviews.
 - `tests/test_cache_trending.py` (14): miss --> hit with identical body, TTL, unknown IDs not cached/counted, views counted on hit and miss, ranking/top-10/limit, invalidation after purchase and review, failed purchase keeps cache, simulated Redis outage for event detail, purchase and trending.
+- `tests/test_admin.py` (15): event and ticket-type create/update, validation and conflicts (duplicate ID/name, unknown venue, capacity below sold, non-editable fields), cache invalidation after each admin write, new events with no MongoDB content (`content: null`), inventory, sales threshold, analytics consistency with sales, analytics when Redis is unavailable.
+
 
 ## 6. Demonstration
 

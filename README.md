@@ -5,8 +5,8 @@
 **Due:** December 4, 2026, 8:00 AM (verify Canvas timezone)
 
 **Status:** Phase 0 foundation, Phase 1 PostgreSQL, and Phase 2 MongoDB are complete and locally verified. Phase 3 Redis standalone services are implemented and locally verified (8/8 tests passed); GitHub handoff is being finalized. 
-; Phase 4 FastAPI integration implemented and verified (31/31 API tests);
-Phase 5 performance testing, and Phases 6–7 final deliverables remain pending.
+; **Status:** Phases 0–3 complete and locally verified. Phase 4 FastAPI integration and admin operations implemented and verified (46/46 API tests);
+ Phase 5 performance testing and Phases 6–7 final deliverables remain pending.
 
 ## Scope and architectural roles
 
@@ -130,7 +130,7 @@ Evidence:
 
 FastAPI integration, real PostgreSQL/MongoDB retrieval, and write-triggered invalidation were completed in Phase 4.
 
-**Phase 4 — FastAPI integration:** Implemented and locally verified (31/31 tests). PR #3 under review.
+**Phase 4 — FastAPI integration:** Implemented and locally verified (46/46 tests), including admin operations. PR #3 merged; admin endpoints in a follow-up PR.
 
 Run the API:
 
