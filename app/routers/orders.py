@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from purchase.service import PurchaseError, purchase_tickets
+from app.services import event_detail as detail_service
 
 router = APIRouter(prefix="/orders", tags=["orders"])
 
@@ -34,7 +35,7 @@ ERROR_STATUS = {
 @router.post("", status_code=201)
 def create_order(body: OrderCreate):
     try:
-        return purchase_tickets(
+        result = purchase_tickets(
             user_id=body.userId,
             event_id=body.eventId,
             items=[item.model_dump() for item in body.items],
@@ -42,3 +43,7 @@ def create_order(body: OrderCreate):
     except PurchaseError as error:
         status = ERROR_STATUS.get(error.code, 500)
         raise HTTPException(status_code=status, detail={"code": error.code, "message": str(error)})
+
+    detail_service.invalidate_event(body.eventId)  # only after the SQL transaction COMMITTED
+    return result
+

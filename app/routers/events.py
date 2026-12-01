@@ -1,6 +1,6 @@
 # HTTP routes for events
 
-from fastapi import APIRouter, HTTPException, Path, Query
+from fastapi import APIRouter, HTTPException, Path, Query, Response
 from app.services import content as content_service
 from typing import Literal
 from app.services import events as event_service
@@ -53,12 +53,17 @@ def create_review(body: ReviewCreate, event_id: int = Path(gt=0)):
     review = content_service.add_review(event_id, body.userId, body.rating, body.comment)
     if review is None:
         raise HTTPException(status_code=404, detail="No content document for this event.")
+    
+    detail_service.invalidate_event(event_id)  # new review must show up in GET /events/{id}
     return {"eventId": event_id, **review}
 
 @router.get("/{event_id}")
-def get_event_detail(event_id: int = Path(gt=0)):
-    """Full event detail: PostgreSQL event/venue/tickets + MongoDB content."""
-    detail = detail_service.build_event_detail(event_id)
+def get_event_detail(response: Response, event_id: int = Path(gt=0)):
+    """Full event detail: Redis cache, else PostgreSQL + MongoDB. Counts a trending view."""
+    detail, cache_status = detail_service.get_event_detail_cached(event_id) 
     if detail is None:
         raise HTTPException(status_code=404, detail="Event not found.")
+    response.headers["X-Cache"] = cache_status
     return detail
+
+

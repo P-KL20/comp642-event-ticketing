@@ -5,6 +5,7 @@ rootdir: /Users/brandon/Repos/comp642-event-ticketing
 plugins: anyio-4.16.0
 collecting ... collected 17 items
 
+
 tests/test_api.py::test_list_events PASSED                               [  5%]
 tests/test_api.py::test_filter_events_by_category PASSED                 [ 11%]
 tests/test_api.py::test_filter_events_by_venue PASSED                    [ 17%]
