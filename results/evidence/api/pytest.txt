@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/brandon/Repos/comp642-event-ticketing/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/brandon/Repos/comp642-event-ticketing
+plugins: anyio-4.16.0
+collecting ... collected 31 items
+
+tests/test_api.py::test_list_events PASSED                               [  3%]
+tests/test_api.py::test_filter_events_by_category PASSED                 [  6%]
+tests/test_api.py::test_filter_events_by_venue PASSED                    [  9%]
+tests/test_api.py::test_invalid_category_rejected PASSED                 [ 12%]
+tests/test_api.py::test_content_shape_differs_by_event_type PASSED       [ 16%]
+tests/test_api.py::test_content_not_found PASSED                         [ 19%]
+tests/test_api.py::test_event_detail_combines_postgres_and_mongo PASSED  [ 22%]
+tests/test_api.py::test_event_detail_not_found PASSED                    [ 25%]
+tests/test_api.py::test_create_user_and_reject_duplicate_email PASSED    [ 29%]
+tests/test_api.py::test_create_user_validation PASSED                    [ 32%]
+tests/test_api.py::test_user_orders PASSED                               [ 35%]
+tests/test_api.py::test_user_orders_unknown_user PASSED                  [ 38%]
+tests/test_api.py::test_purchase_succeeds_and_updates_inventory PASSED   [ 41%]
+tests/test_api.py::test_purchase_insufficient_inventory_rolls_back PASSED [ 45%]
+tests/test_api.py::test_purchase_errors PASSED                           [ 48%]
+tests/test_api.py::test_review_saved_to_mongo PASSED                     [ 51%]
+tests/test_api.py::test_review_validation PASSED                         [ 54%]
+tests/test_cache_trending.py::test_cache_miss_then_hit_same_body PASSED  [ 58%]
+tests/test_cache_trending.py::test_cached_entry_has_ttl PASSED           [ 61%]
+tests/test_cache_trending.py::test_unknown_event_not_cached_or_counted PASSED [ 64%]
+tests/test_cache_trending.py::test_views_counted_on_miss_and_hit PASSED  [ 67%]
+tests/test_cache_trending.py::test_trending_ranking_with_titles PASSED   [ 70%]
+tests/test_cache_trending.py::test_trending_returns_top_ten_only PASSED  [ 74%]
+tests/test_cache_trending.py::test_trending_empty_when_no_views PASSED   [ 77%]
+tests/test_cache_trending.py::test_trending_limit_validation PASSED      [ 80%]
+tests/test_cache_trending.py::test_purchase_invalidates_cache PASSED     [ 83%]
+tests/test_cache_trending.py::test_failed_purchase_keeps_cache PASSED    [ 87%]
+tests/test_cache_trending.py::test_review_invalidates_cache_and_shows_new_review PASSED [ 90%]
+tests/test_cache_trending.py::test_event_detail_falls_back_when_redis_down PASSED [ 93%]
+tests/test_cache_trending.py::test_purchase_succeeds_when_redis_down PASSED [ 96%]
+tests/test_cache_trending.py::test_trending_unavailable_when_redis_down PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/brandon/Repos/comp642-event-ticketing/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 31 passed, 1 warning in 0.65s =========================
+

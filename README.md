@@ -4,14 +4,16 @@
 
 **Due:** December 4, 2026, 8:00 AM (verify Canvas timezone)
 
-**Status:** Phase 0 foundation, Phase 1 PostgreSQL, and Phase 2 MongoDB are complete and locally verified. Phase 3 Redis standalone services are implemented and locally verified (8/8 tests passed); GitHub handoff is being finalized. Phase 4 FastAPI integration, Phase 5 performance testing, and Phases 6–7 final deliverables remain pending.
+**Status:** Phase 0 foundation, Phase 1 PostgreSQL, and Phase 2 MongoDB are complete and locally verified. Phase 3 Redis standalone services are implemented and locally verified (8/8 tests passed); GitHub handoff is being finalized. 
+; Phase 4 FastAPI integration implemented and verified (31/31 API tests);
+Phase 5 performance testing, and Phases 6–7 final deliverables remain pending.
 
 ## Scope and architectural roles
 
 - **PostgreSQL 17**: authoritative users, event catalog, tickets/inventory, orders, simulated payments and transactions.
 - **MongoDB 8**: event-specific flexible content and reviews; `event_content` documents reference existing SQL event IDs.
 - **Redis 7**: expiring event details (120 s default) and sorted-set trending view counts.
-- **FastAPI**: application API and cross-database orchestration (to be implemented in Phase 4).
+- **FastAPI**: application API and cross-database orchestration (Phase 4; see docs/phase4_verification.md).
 
 The professor requires these three database roles and at least one operation using all three. Docker/WSL/GitHub are team setup choices.
 
@@ -126,9 +128,21 @@ Evidence:
 - docs/phase3_verification.md
 - results/evidence/redis/
 
-FastAPI integration, real PostgreSQL/MongoDB event retrieval, and write-triggered invalidation remain Phase 4 tasks.
+FastAPI integration, real PostgreSQL/MongoDB retrieval, and write-triggered invalidation were completed in Phase 4.
 
-**Phase 4 — FastAPI integration:** Not yet verified.
+**Phase 4 — FastAPI integration:** Implemented and locally verified (31/31 tests). PR #3 under review.
+
+Run the API:
+
+```bash
+uvicorn app.main:app --reload    # then open http://127.0.0.1:8000/docs
+```
+
+- REST API connecting all three databases; `GET /events/{id}` uses Redis + PostgreSQL + MongoDB
+- Cache invalidation after purchases and reviews; top-10 `GET /trending`
+- Redis outage fallback
+
+Evidence: `docs/phase4_verification.md`, `results/evidence/api/`
 
 **Phase 5 — Performance experiment:** Not yet implemented.
 
@@ -181,9 +195,10 @@ The file `sql/align_event_catalog.sql` updates an existing local development dat
 
 ## Pending work and limits
 
-The PostgreSQL Phase 1, MongoDB Phase 2, and standalone Redis Phase 3 implementations have passed their recorded local verification checks.
+The PostgreSQL Phase 1, MongoDB Phase 2, standalone Redis Phase 3, and Phase 4 implementations have passed their recorded local verification checks.
 
-Remaining work includes FastAPI cross-database integration, write-triggered Redis invalidation, the caching performance experiment, the final report, and the presentation.
+Remaining work includes FastAPI cross-database integration, write-triggered Redis Remaining work includes the caching performance experiment, the final report, and the presentation.
+
 
 Payments are simulated. Integrated API behavior must be verified in Phase 4 before claiming that the full application is complete.
 
@@ -195,4 +210,4 @@ docker compose ps         # check status
 docker compose stop       # stop containers, retain data
 ```
 
-`docker compose down -v` **deletes the project database volumes**. Do not run it unless you intentionally want a destructive reset and have preserved what you need.
+`docker compose down -v` **deletes the project database volumes**. Do not run it unless you intentionally want a destructive reset and have preserved what you need. 
