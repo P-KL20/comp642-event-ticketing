@@ -1,4 +1,4 @@
-# API tests for the endpoints that don't depend on Redis, to be updated after Redis implementation
+# API tests for the endpoints
 
 import uuid
 
@@ -17,21 +17,24 @@ def available(client, event_id: int, ticket_type_id: int) -> int:
 
 #### GET /events 
 
+SEED_EVENTS = set(range(101, 116)) # 15 seed events from contracts/
+
 def test_list_events(client):
     response = client.get("/events")
     assert response.status_code == 200
-    assert len(response.json()) == 15
-
-
-def test_filter_events_by_category(client):
-    response = client.get("/events", params={"category": "concert"})
-    assert {e["eventId"] for e in response.json()} == {102, 107, 113}
+    ids = {e["eventId"] for e in response.json()}
+    assert SEED_EVENTS <= ids # all seed events listed
 
 
 def test_filter_events_by_venue(client):
-    response = client.get("/events", params={"venueId": 1})
-    assert {e["eventId"] for e in response.json()} == {101, 106, 111}
+    events = client.get("/events", params={"venueId": 1}).json()
+    assert all(e["venue"]["venueId"] == 1 for e in events)
+    assert {e["eventId"] for e in events} & SEED_EVENTS == {101, 106, 111}
 
+def test_filter_events_by_category(client):
+    events = client.get("/events", params={"category": "concert"}).json()
+    assert all(e["category"] == "concert" for e in events)
+    assert {e["eventId"] for e in events} & SEED_EVENTS == {102, 107, 113}
 
 def test_invalid_category_rejected(client):
     assert client.get("/events", params={"category": "banana"}).status_code == 422
