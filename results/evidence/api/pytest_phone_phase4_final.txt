@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/p-kl20/projects/comp642-event-ticketing/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/p-kl20/projects/comp642-event-ticketing
+plugins: anyio-4.16.0
+collecting ... collected 46 items
+
+tests/test_admin.py::test_create_event_defaults_to_draft_without_mongo_content PASSED [  2%]
+tests/test_admin.py::test_create_event_duplicate_id PASSED               [  4%]
+tests/test_admin.py::test_create_event_unknown_venue PASSED              [  6%]
+tests/test_admin.py::test_create_event_requires_timezone PASSED          [  8%]
+tests/test_admin.py::test_publish_event_appears_in_listing PASSED        [ 10%]
+tests/test_admin.py::test_update_event_invalidates_cache PASSED          [ 13%]
+tests/test_admin.py::test_update_event_rejections PASSED                 [ 15%]
+tests/test_admin.py::test_create_ticket_type_invalidates_cache PASSED    [ 17%]
+tests/test_admin.py::test_create_ticket_type_rejections PASSED           [ 19%]
+tests/test_admin.py::test_update_ticket_type_invalidates_cache PASSED    [ 21%]
+tests/test_admin.py::test_update_ticket_type_rejections PASSED           [ 23%]
+tests/test_admin.py::test_inventory PASSED                               [ 26%]
+tests/test_admin.py::test_sales_totals_and_threshold PASSED              [ 28%]
+tests/test_admin.py::test_analytics_consistent_with_sales PASSED         [ 30%]
+tests/test_admin.py::test_analytics_without_redis PASSED                 [ 32%]
+tests/test_api.py::test_list_events PASSED                               [ 34%]
+tests/test_api.py::test_filter_events_by_venue PASSED                    [ 36%]
+tests/test_api.py::test_filter_events_by_category PASSED                 [ 39%]
+tests/test_api.py::test_invalid_category_rejected PASSED                 [ 41%]
+tests/test_api.py::test_content_shape_differs_by_event_type PASSED       [ 43%]
+tests/test_api.py::test_content_not_found PASSED                         [ 45%]
+tests/test_api.py::test_event_detail_combines_postgres_and_mongo PASSED  [ 47%]
+tests/test_api.py::test_event_detail_not_found PASSED                    [ 50%]
+tests/test_api.py::test_create_user_and_reject_duplicate_email PASSED    [ 52%]
+tests/test_api.py::test_create_user_validation PASSED                    [ 54%]
+tests/test_api.py::test_user_orders PASSED                               [ 56%]
+tests/test_api.py::test_user_orders_unknown_user PASSED                  [ 58%]
+tests/test_api.py::test_purchase_succeeds_and_updates_inventory PASSED   [ 60%]
+tests/test_api.py::test_purchase_insufficient_inventory_rolls_back PASSED [ 63%]
+tests/test_api.py::test_purchase_errors PASSED                           [ 65%]
+tests/test_api.py::test_review_saved_to_mongo PASSED                     [ 67%]
+tests/test_api.py::test_review_validation PASSED                         [ 69%]
+tests/test_cache_trending.py::test_cache_miss_then_hit_same_body PASSED  [ 71%]
+tests/test_cache_trending.py::test_cached_entry_has_ttl PASSED           [ 73%]
+tests/test_cache_trending.py::test_unknown_event_not_cached_or_counted PASSED [ 76%]
+tests/test_cache_trending.py::test_views_counted_on_miss_and_hit PASSED  [ 78%]
+tests/test_cache_trending.py::test_trending_ranking_with_titles PASSED   [ 80%]
+tests/test_cache_trending.py::test_trending_returns_top_ten_only PASSED  [ 82%]
+tests/test_cache_trending.py::test_trending_empty_when_no_views PASSED   [ 84%]
+tests/test_cache_trending.py::test_trending_limit_validation PASSED      [ 86%]
+tests/test_cache_trending.py::test_purchase_invalidates_cache PASSED     [ 89%]
+tests/test_cache_trending.py::test_failed_purchase_keeps_cache PASSED    [ 91%]
+tests/test_cache_trending.py::test_review_invalidates_cache_and_shows_new_review PASSED [ 93%]
+tests/test_cache_trending.py::test_event_detail_falls_back_when_redis_down PASSED [ 95%]
+tests/test_cache_trending.py::test_purchase_succeeds_when_redis_down PASSED [ 97%]
+tests/test_cache_trending.py::test_trending_unavailable_when_redis_down PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/p-kl20/projects/comp642-event-ticketing/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 46 passed, 1 warning in 0.97s =========================

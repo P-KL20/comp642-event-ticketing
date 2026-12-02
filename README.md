@@ -4,9 +4,7 @@
 
 **Due:** December 4, 2026, 8:00 AM (verify Canvas timezone)
 
-**Status:** Phase 0 foundation, Phase 1 PostgreSQL, and Phase 2 MongoDB are complete and locally verified. Phase 3 Redis standalone services are implemented and locally verified (8/8 tests passed); GitHub handoff is being finalized. 
-; **Status:** Phases 0–3 complete and locally verified. Phase 4 FastAPI integration and admin operations implemented and verified (46/46 API tests);
- Phase 5 performance testing and Phases 6–7 final deliverables remain pending.
+**Status:** Phases 0–4 are complete and locally verified. Phase 5 performance testing and Phases 6–7 final deliverables remain pending.
 
 ## Scope and architectural roles
 
@@ -130,7 +128,11 @@ Evidence:
 
 FastAPI integration, real PostgreSQL/MongoDB retrieval, and write-triggered invalidation were completed in Phase 4.
 
-**Phase 4 — FastAPI integration:** Implemented and locally verified (46/46 tests), including admin operations. PR #3 merged; admin endpoints in a follow-up PR.
+**Phase 4 — FastAPI integration: COMPLETE**
+
+All eight user-facing endpoints and seven administratorn endpoints are implemented. PR #3 and PR #5 have been merged into main.
+
+All 46 API tests passed on both team members' development environments.
 
 Run the API:
 
@@ -195,10 +197,11 @@ The file `sql/align_event_catalog.sql` updates an existing local development dat
 
 ## Pending work and limits
 
-The PostgreSQL Phase 1, MongoDB Phase 2, standalone Redis Phase 3, and Phase 4 implementations have passed their recorded local verification checks.
+Phases 0–4 are implemented and verified.
 
-Remaining work includes FastAPI cross-database integration, write-triggered Redis Remaining work includes the caching performance experiment, the final report, and the presentation.
+Remaining work includes the Redis caching performance experiment, performance visualization, final report, presentation, and final project audit.
 
+Payments are simulated. The application is a local classroom prototype without production authentication. PostgreSQL, MongoDB, and Redis do not share a single ACID transaction.
 
 Payments are simulated. Integrated API behavior must be verified in Phase 4 before claiming that the full application is complete.
 

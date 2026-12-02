@@ -99,12 +99,49 @@ Evidence: `results/evidence/api/cache_demo.txt`
 - PostgreSQL, MongoDB and Redis do not share one ACID transaction. Stale-cache windows: (a) Redis unavailable during invalidation; (b) a read that started before a purchase commits can re-cache pre-purchase data just after invalidation. Both are bounded by the TTL
 - Displayed availability can be up to one TTL old; purchases are always validated in PostgreSQL.
 - Trending is cumulative since Redis was reset, counts every request (no per-user deduplication), and is lost if Redis data is lost.
-- No authentication: `userId` is supplied by the client. Admin endpoints are not implemented
+- No production authentication or role-based access control is implemented. Administrator endpoints are available for the local classroom demonstration.
+- Newly created events can initially have no MongoDB content document. Their event details return `content: null`.
 - Reviews do not require a prior purchase; a user may review an event more than once
-
 
 ## 8. Next steps for performance portion
 
-- **Experiment A (no cache):** `app.services.event_detail.build_event_detail(event_id)`
-- **Experiment B (cache):** `get_event_detail_cached(event_id)` or `GET /events/{id}`. Warm cache first so timed runs are then hits
+Both experiments will measure the Python service layer using the same event and equivalent response content.
 
+- Experiment A (without event-detail caching): Call `build_event_detail(event_id)` to retrieve PostgreSQL and MongoDB data, followed by `increment_event_view(event_id)`.
+
+- Experiment B (with event-detail caching): Warm the Redis cache before measurement and call `get_event_detail_cached(event_id)`. Every measured request must be a cache HIT.
+
+Both conditions include one trending-score increment per valid event retrieval.
+
+Run each experiment at least 10 times and report minimum, maximum, average, and median latency in milliseconds. Create a visualization comparing the results.
+
+## 9. Independent final verification on Windows / Ubuntu WSL
+
+- Verification date: [actual date]
+- Verified Git commit: [actual commit hash]
+- Environment: Windows, Ubuntu WSL 2, Docker Compose, Python 3.12.3
+- PostgreSQL, MongoDB and Redis connection checks: PASS
+- Phase 1/2 baseline integration audit: PASS
+- Automated API tests: 46 passed
+- User-facing API tests: 17 passed
+- Redis cache and trending tests: 14 passed
+- Administrator API tests: 15 passed
+- Live API verification: PASS
+- Cache miss, population, TTL and hit demonstration: PASS
+- Trending score increment: PASS
+- Unknown event handling: PASS
+
+### Test database preparation
+
+The original API reset script requires host-installed mongosh. On Ubuntu WSL, the PostgreSQL and MongoDB API test databases were prepared using Docker commands instead. The main development databases were preserved.
+
+### Evidence
+
+- `results/evidence/api/pytest_phone_phase4_final.txt`
+- `results/evidence/api/cache_demo_phone_phase4_final.txt`
+
+### Phase 4 acceptance
+
+The required user-facing and administrator capabilities are implemented. The application connects PostgreSQL, MongoDB and Redis, and the required cross-database event-detail operation has been demonstrated.
+
+Phase 4 is complete for the course project scope. Phase 5 performance experimentation may proceed.

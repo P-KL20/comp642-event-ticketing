@@ -1,0 +1,37 @@
+== Setup: delete cached copy of event 104 (trending scores untouched)
+cache key exists: 0
+views before: 
+
+== Request 1: expect MISS (PostgreSQL + MongoDB, then stored in Redis)
+x-cache: MISS
+cache key exists: 1, TTL: 120s
+
+== Request 2: expect HIT (served from Redis)
+x-cache: HIT
+views after 2 requests: 2
+
+== Unknown event 999: expect 404, not cached, not counted
+HTTP 404
+cache key exists: 0, views: 
+
+== GET /trending?limit=5
+[
+    {
+        "rank": 1,
+        "eventId": 104,
+        "title": "Campus Research Expo",
+        "category": "university_event",
+        "startTime": "2026-12-19T17:00:00Z",
+        "venue": "Riverside Theater",
+        "views": 2
+    },
+    {
+        "rank": 2,
+        "eventId": 101,
+        "title": "AI and Data Futures Conference",
+        "category": "conference",
+        "startTime": "2026-12-15T18:00:00Z",
+        "venue": "North Hall",
+        "views": 1
+    }
+]
