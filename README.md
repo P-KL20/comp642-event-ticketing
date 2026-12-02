@@ -2,9 +2,7 @@
 
 **Team:** Phone and Brandon
 
-**Due:** December 4, 2026, 8:00 AM (verify Canvas timezone)
-
-**Status:** Phases 0–4 are complete and locally verified. Phase 5 performance testing and Phases 6–7 final deliverables remain pending.
+**Status:** Technical implementation complete. PostgreSQL, MongoDB, Redis, FastAPI integration, and the caching performance experiment have been implemented and verified.
 
 ## Scope and architectural roles
 
@@ -59,9 +57,109 @@ Never commit `.venv` or `.env` to GitHub.
 
 7. Record the actual versions, checks, and decisions in `docs/phase0_verification.md`. Never claim checks that have not run on each machine.
 
-## Port conflicts
+## Initialize the application databases
 
-The plan uses host ports `5432`, `27017`, `6379`. If a port is already occupied by a local Windows PostgreSQL/MongoDB installation, do not delete data or blindly stop an unrelated service. Instead agree on a **team-wide** host-port remap in `compose.yaml` (for example, `15432:5432` and `27018:27017`), and update the local URL values in `.env` on both computers. Container-to-container ports remain the original internal ports. Document this decision.
+These instructions are for a new installation with an empty `ticketing` PostgreSQL database.
+
+Do not rerun the PostgreSQL schema and seed scripts against an existing initialized database.
+
+From the repository root, with Docker Desktop running:
+
+```bash
+docker compose up -d
+docker compose ps
+source .venv/bin/activate
+```
+
+### PostgreSQL
+
+Apply the relational schema and synthetic seed data to the empty application database:
+
+```bash
+docker compose exec -T postgres psql \
+  -X -U ticketapp -d ticketing \
+  -v ON_ERROR_STOP=1 -1 -f - < sql/schema.sql
+
+docker compose exec -T postgres psql \
+  -X -U ticketapp -d ticketing \
+  -v ON_ERROR_STOP=1 -1 -f - < sql/seed.sql
+```
+
+Verify the initialized database:
+
+```bash
+docker compose exec -T postgres psql \
+  -X -U ticketapp -d ticketing \
+  -v ON_ERROR_STOP=1 -f - < sql/verify.sql
+```
+
+Run the eight required SQL queries:
+
+```bash
+docker compose exec -T postgres psql \
+  -X -U ticketapp -d ticketing \
+  -v ON_ERROR_STOP=1 -f - < sql/queries.sql
+```
+
+### MongoDB
+
+Use the existing sample documents and setup scripts inside the MongoDB container:
+
+```bash
+docker compose exec -T mongodb mkdir -p \
+  /tmp/comp642_setup/mongo \
+  /tmp/comp642_setup/contracts
+
+docker compose cp ./mongo/. \
+  mongodb:/tmp/comp642_setup/mongo/
+
+docker compose cp ./contracts/seed_event_ids.json \
+  mongodb:/tmp/comp642_setup/contracts/
+
+docker compose exec -T \
+  -e MONGO_DB=ticketing \
+  -w /tmp/comp642_setup/mongo \
+  mongodb mongosh \
+  "mongodb://127.0.0.1:27017/ticketing" \
+  --quiet setup.js
+```
+
+Additional MongoDB queries, CRUD demonstration, and verification instructions are documented in `mongo/run_mongo.md`.
+
+### Redis
+
+Redis cache entries and trending scores are populated through application activity. No initial event-cache seed is required.
+
+### Verify integration
+
+```bash
+python scripts/check_connections.py
+python scripts/verify_phase12_integration.py
+```
+
+### Start the application
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Open `http://127.0.0.1:8000/docs` in a web browser to access the interactive FastAPI documentation.
+
+## Port configuration
+
+The verified Docker Compose host ports are:
+
+| Database | Host port | Container port |
+|---|---:|---:|
+| PostgreSQL | 5432 | 5432 |
+| MongoDB | 27018 | 27017 |
+| Redis | 16379 | 6379 |
+
+MongoDB and Redis use remapped host ports to avoid conflicts with existing local services.
+
+Application connection settings must match `.env.example` and `compose.yaml`.
+
+If a port is already occupied, inspect the conflicting service before making changes. Do not delete existing database data or stop unrelated services blindly.
 
 ## Verified local environment
 
@@ -130,7 +228,7 @@ FastAPI integration, real PostgreSQL/MongoDB retrieval, and write-triggered inva
 
 **Phase 4 — FastAPI integration: COMPLETE**
 
-All eight user-facing endpoints and seven administratorn endpoints are implemented. PR #3 and PR #5 have been merged into main.
+All eight user-facing endpoints and seven administrator endpoints are implemented, in addition to the application health-check endpoint. PR #3 and PR #5 have been merged into main.
 
 All 46 API tests passed on both team members' development environments.
 
@@ -146,9 +244,61 @@ uvicorn app.main:app --reload    # then open http://127.0.0.1:8000/docs
 
 Evidence: `docs/phase4_verification.md`, `results/evidence/api/`
 
-**Phase 5 — Performance experiment:** Not yet implemented.
+**Phase 5 — Redis Performance Experiment and Visualization: COMPLETE**
 
-**Phases 6–7 — Final report and presentation:** Pending.
+The caching performance experiment compares retrieval of the same event with and without Redis event-detail caching.
+
+- Event ID: 101 — AI and Data Futures Conference.
+- Measurement layer: Python service layer.
+- Ten measured trials per condition.
+- Both conditions include one Redis trending-score increment.
+- Every measured cached retrieval is a cache HIT.
+- Minimum, maximum, average, and median latency are reported in milliseconds.
+- A separate cold-cache MISS is recorded.
+- The configured cache TTL remains 120 seconds.
+- Raw measurements, statistics, and visualization have been independently validated.
+
+### Recorded performance results
+
+Event 101; ten measured trials per condition; Python service-layer retrieval latency.
+
+| Metric | Without caching (ms) | With Redis caching (ms) |
+|---|---:|---:|
+| Minimum | 4.708372 | 0.194337 |
+| Maximum | 4.980071 | 0.321933 |
+| Average | 4.877151 | 0.236585 |
+| Median | 4.895926 | 0.226759 |
+
+Separate cold-cache MISS: 4.968480 ms.
+
+![Event detail retrieval performance](results/benchmark/cache_comparison.png)
+
+These results describe a sequential local benchmark of one synthetic event, not production-scale or complete HTTP response performance.
+
+Run the benchmark from the repository root:
+
+```bash
+source .venv/bin/activate
+docker compose up -d
+python scripts/check_connections.py
+python -m scripts.benchmark_cache
+```
+
+The PostgreSQL and MongoDB databases must contain the project sample data. The benchmark uses Redis logical database 12, which must be unused, and does not modify the normal application's Redis cache or trending scores.
+
+Running the benchmark regenerates the timing CSV, statistics CSV, and comparison PNG.
+
+Results:
+
+- `results/benchmark/cache_timings.csv`
+- `results/benchmark/cache_statistics.csv`
+- `results/benchmark/cache_comparison.png`
+- `results/benchmark/methodology.md`
+
+Verification:
+
+- `docs/phase5_verification.md`
+- `results/evidence/performance/`
 
 See `docs/phase1_verification.md` for the PostgreSQL implementation details, recorded results, reproduction procedure, and limitations.
 
@@ -184,26 +334,57 @@ Recorded evidence is available in `results/evidence/sql/`.
 
 The file `sql/align_event_catalog.sql` updates an existing local development database and is not required for a fresh database created from `sql/seed.sql`.
 
-## Repository conventions
+### Reproduce Redis verification
 
-- `sql/` and `purchase/`: Phone, Phase 1.
-- `mongo/`: Brandon, Phase 2.
-- `redis_services/`: Phone, Phase 3 (renamed from plan's `redis/` to avoid Python import conflict with third-party `redis` package).
-- `app/`: Brandon, Phase 4.
-- `scripts/benchmark_cache.py`, `results/benchmark/`: Phone, Phase 5.
-- `docs/report/`: both, Phase 6. `docs/presentation/`: both, Phase 7.
-- `contracts/data_contract.md` and `contracts/seed_event_ids.json`: **shared/frozen before independent development**.
-- `docs/diagrams/architecture.drawio`: editable initial architecture, not yet the final report figure.
+From the repository root with Docker running and the Python virtual environment activated:
 
-## Pending work and limits
+```bash
+python -m redis_services.redis_demo
+python -m pytest -v redis_services/tests
+```
 
-Phases 0–4 are implemented and verified.
+The standalone Redis demonstration uses logical database 14. Redis integration tests use logical database 15. These databases must be unused before their respective runs.
 
-Remaining work includes the Redis caching performance experiment, performance visualization, final report, presentation, and final project audit.
+### Reproduce FastAPI integration verification
 
-Payments are simulated. The application is a local classroom prototype without production authentication. PostgreSQL, MongoDB, and Redis do not share a single ACID transaction.
+```bash
+bash scripts/reset_api_test_db.sh
+python -m pytest -v tests
+```
 
-Payments are simulated. Integrated API behavior must be verified in Phase 4 before claiming that the full application is complete.
+The reset script recreates only the isolated PostgreSQL and MongoDB API test databases named `ticketing_api_test`.
+
+API integration tests use Redis logical database 13.
+
+Recreate the API test databases before each complete API test run. Run purchase, Redis, and API test suites separately because they use different test fixtures and isolated database environments.
+
+The main application databases are not reset by these test procedures.
+
+## Repository structure and ownership
+
+- `sql/` and `purchase/`: PostgreSQL database and transactional purchasing — Phone.
+- `mongo/`: MongoDB documents, queries and CRUD operations — Brandon.
+- `redis_services/`: Redis cache and trending implementation — Phone.
+- `app/`: FastAPI cross-database application integration — Brandon.
+- `scripts/`: setup verification, integration verification, demonstrations and benchmarking.
+- `tests/`: automated application integration tests.
+- `contracts/`: shared data and API contracts.
+- `docs/`: technical design and verification documentation.
+- `docs/diagrams/`: editable architecture and data-model diagrams.
+- `results/benchmark/`: recorded performance measurements, statistics, visualization and methodology.
+- `results/evidence/`: recorded database and application verification evidence.
+
+## Known limitations
+
+- All sample data is synthetic.
+- Payments are simulated; no real payment gateway is integrated.
+- The application is a local classroom prototype, without production authentication or role-based access control.
+- PostgreSQL, MongoDB and Redis do not participate in one distributed ACID transaction.
+- Cached information may temporarily become stale. The application uses write-triggered invalidation and a 120-second TTL.
+- Trending scores count cumulative event views since the Redis data was reset.
+- Newly created events may initially have no MongoDB content document.
+- The performance experiment measures sequential service-layer retrieval latency for one synthetic event in a local environment.
+- Production-scale throughput, high availability, and optimal TTL selection were not evaluated.
 
 ## Starting and stopping the development environment
 

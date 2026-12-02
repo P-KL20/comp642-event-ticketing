@@ -1,0 +1,27 @@
+PASS: Exactly 20 measured trials.
+PASS: Both experiment conditions are present.
+
+Condition: database
+PASS: Exactly 10 valid, sequentially numbered trials.
+PASS: minimum_ms = 4.708372 ms
+PASS: maximum_ms = 4.980071 ms
+PASS: average_ms = 4.877151 ms
+PASS: median_ms = 4.895926 ms
+Expected chart label: 4.877 ms
+
+Condition: redis
+PASS: Exactly 10 valid, sequentially numbered trials.
+PASS: minimum_ms = 0.194337 ms
+PASS: maximum_ms = 0.321933 ms
+PASS: average_ms = 0.236585 ms
+PASS: median_ms = 0.226759 ms
+Expected chart label: 0.237 ms
+
+PASS: Chart PNG exists and is readable.
+PASS: All statistics match the raw measurements.
+Manual check remaining: compare both chart labels
+with the expected chart labels printed above.
+
+PASS: Manually inspected the chart.
+PASS: Both average labels match the raw-data calculations.
+PASS: Zero baseline, correct units, and readable labels.

@@ -5,7 +5,7 @@
 **Verification date:** November 26, 2026
 **Environment:** Ubuntu WSL 2, Docker Compose, Python 3.12.3, PostgreSQL 17.12
 **Initial Phase 1 commit:** `8df9282`
-**Status:** PostgreSQL implementation technically verified. PR #2 merged into main. Final Phase 1/2 closeout record pending.
+**Status:** COMPLETE — PostgreSQL implementation verified, PR #2 merged into main, and cross-database integration handoff completed.
 
 ## 1. Requirements and Sources
 
@@ -257,7 +257,7 @@ MongoDB remains responsible for flexible event content. Redis is used for cachin
 - Inventory counters are denormalized and depend on transactional maintenance.
 - Tests require a freshly seeded isolated database.
 - PostgreSQL, MongoDB, and Redis do not participate in one distributed ACID transaction.
-- Redis cache invalidation after purchases is a later-phase integration responsibility.
+- The standalone purchase service does not manage Redis. The integrated FastAPI purchase endpoint invalidates the affected event cache after the PostgreSQL transaction commits successfully.
 
 ## 12. Handoff to Brandon
 
@@ -273,7 +273,7 @@ A successful response contains `orderId`, `paymentId`, `eventId`, `totalAmount`,
 
 The purchase service commits PostgreSQL changes before returning success.
 
-During later FastAPI/Redis integration, the affected event-detail cache must be invalidated after a successful purchase commit.
+The integrated FastAPI purchase endpoint invalidates the affected event-detail cache after a successful purchase commit. This behavior is verified in docs/phase4_verification.md.
 
 **GitHub pull request:** https://github.com/P-KL20/comp642-event-ticketing/pull/2
 

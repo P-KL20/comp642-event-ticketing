@@ -1,0 +1,69 @@
+COMP 642 Phase 5 Benchmark Environment
+======================================
+
+=== Date ===
+2026-12-01T16:58:41-08:00
+
+=== Git baseline ===
+138d1759a9c245ff8673bbebe5ee74f2d61df68c
+## phase5-performance
+?? results/evidence/performance/
+
+=== Operating environment ===
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+6.18.58.1-microsoft-standard-WSL2
+
+=== Python ===
+Python 3.12.3
+
+=== Processor ===
+Architecture:                            x86_64
+CPU(s):                                  32
+Model name:                              13th Gen Intel(R) Core(TM) i9-13900KF
+
+=== Memory visible to WSL ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       1.3Gi       5.1Gi        79Mi       1.5Gi       6.3Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+=== Docker ===
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+NAME                                 IMAGE         COMMAND                  SERVICE    CREATED      STATUS                    PORTS
+comp642-event-ticketing-mongodb-1    mongo:8       "docker-entrypoint.s…"   mongodb    9 days ago   Up 53 minutes (healthy)   127.0.0.1:27018->27017/tcp
+comp642-event-ticketing-postgres-1   postgres:17   "docker-entrypoint.s…"   postgres   7 days ago   Up 53 minutes (healthy)   127.0.0.1:5432->5432/tcp
+comp642-event-ticketing-redis-1      redis:7       "docker-entrypoint.s…"   redis      9 days ago   Up 53 minutes (healthy)   127.0.0.1:16379->6379/tcp
+
+=== PostgreSQL ===
+         server_version          
+---------------------------------
+ 17.12 (Debian 17.12-1.pgdg13+1)
+(1 row)
+
+
+=== MongoDB ===
+8.3.17
+
+=== Redis ===
+Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=69f2dd83f1b1edb9
+
+=== Matplotlib ===
+3.11.2
+
+=== Database connection checks ===
+PASS: PostgreSQL connection and SELECT 1
+PASS: MongoDB connection and ping
+PASS: Redis connection and PING
+All three application-level connection checks passed.

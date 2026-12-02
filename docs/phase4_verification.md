@@ -3,10 +3,9 @@
 **Project:** COMP 642 Online Event and Ticketing System
 **Owner:** Brandon
 **Verification date:** Nov. 30, 2026
-**Environment:** macOS, Docker Compose, Python 3.12.16. Exact versions: `results/evidence/api/server.txt`s
+**Environment:** macOS, Docker Compose, Python 3.12.16. Exact versions: `results/evidence/api/server.txt`
 **Branch / PR:** `api_integration` (PR #3 merged; admin endpoints in a follow-up PR)
-**Status:** Integration implemented and locally verified on macOS (46/46 tests);
-Independent rerun by on WSL could be helpful
+**Status:** COMPLETE — FastAPI integration implemented and independently verified on macOS and Windows/Ubuntu WSL. All 46 API tests passed in both environments.
 
 ## 1. Scope
 
@@ -103,22 +102,24 @@ Evidence: `results/evidence/api/cache_demo.txt`
 - Newly created events can initially have no MongoDB content document. Their event details return `content: null`.
 - Reviews do not require a prior purchase; a user may review an event more than once
 
-## 8. Next steps for performance portion
+## 8. Performance experiment
 
-Both experiments will measure the Python service layer using the same event and equivalent response content.
+The integrated event-detail service supports both direct PostgreSQL/MongoDB retrieval and Redis cache-aside retrieval.
 
-- Experiment A (without event-detail caching): Call `build_event_detail(event_id)` to retrieve PostgreSQL and MongoDB data, followed by `increment_event_view(event_id)`.
+The completed performance experiment measures the Python service layer using the same event and equivalent response content in both conditions.
 
-- Experiment B (with event-detail caching): Warm the Redis cache before measurement and call `get_event_detail_cached(event_id)`. Every measured request must be a cache HIT.
+Both conditions include one Redis trending-score increment per valid event retrieval.
 
-Both conditions include one trending-score increment per valid event retrieval.
+Implementation and measured results:
 
-Run each experiment at least 10 times and report minimum, maximum, average, and median latency in milliseconds. Create a visualization comparing the results.
+- scripts/benchmark_cache.py
+- results/benchmark/
+- docs/phase5_verification.md
 
 ## 9. Independent final verification on Windows / Ubuntu WSL
 
-- Verification date: [actual date]
-- Verified Git commit: [actual commit hash]
+- Verified application baseline: `925efaf`
+- Independent verification record: commit `138d175`
 - Environment: Windows, Ubuntu WSL 2, Docker Compose, Python 3.12.3
 - PostgreSQL, MongoDB and Redis connection checks: PASS
 - Phase 1/2 baseline integration audit: PASS
@@ -144,4 +145,4 @@ The original API reset script requires host-installed mongosh. On Ubuntu WSL, th
 
 The required user-facing and administrator capabilities are implemented. The application connects PostgreSQL, MongoDB and Redis, and the required cross-database event-detail operation has been demonstrated.
 
-Phase 4 is complete for the course project scope. Phase 5 performance experimentation may proceed.
+FastAPI cross-database integration is complete and verified for the course project scope. The completed application exposes the required user and administrator capabilities.
