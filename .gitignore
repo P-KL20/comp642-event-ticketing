@@ -20,3 +20,6 @@ Thumbs.db
 *.db
 *.log
 results/benchmark/tmp/
+# Academic report and presentation drafts maintained separately
+/docs/report/
+/docs/presentation/

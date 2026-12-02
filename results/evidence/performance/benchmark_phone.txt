@@ -1,0 +1,66 @@
+COMP 642 - Phase 5 Performance Experiment
+=======================================================
+Event ID: 101
+Measured trials per condition: 10
+Warm-up trials per condition: 3
+Measurement layer: Python service layer
+Redis logical database: 12
+Cache TTL: 120 seconds
+Both modes include one trending increment.
+Event title: AI and Data Futures Conference
+PASS: Valid combined event detail.
+
+Warming up database retrieval...
+Warming up Redis retrieval...
+PASS: Both paths warmed up.
+
+Experiment A - Without Redis caching
+Trial 01: 4.931346 ms
+Trial 02: 4.980071 ms
+Trial 03: 4.848007 ms
+Trial 04: 4.845784 ms
+Trial 05: 4.885332 ms
+Trial 06: 4.906519 ms
+Trial 07: 4.933604 ms
+Trial 08: 4.811023 ms
+Trial 09: 4.708372 ms
+Trial 10: 4.921448 ms
+
+Separate cold-cache measurement
+Cold-cache MISS: 4.968480 ms
+Populated cache TTL: 120 s
+Cold-cache latency is excluded from the main statistics.
+
+Experiment B - With Redis caching
+Trial 01: 0.321933 ms | HIT
+Trial 02: 0.276133 ms | HIT
+Trial 03: 0.194337 ms | HIT
+Trial 04: 0.209689 ms | HIT
+Trial 05: 0.261162 ms | HIT
+Trial 06: 0.221131 ms | HIT
+Trial 07: 0.232524 ms | HIT
+Trial 08: 0.232387 ms | HIT
+Trial 09: 0.206601 ms | HIT
+Trial 10: 0.209957 ms | HIT
+
+PASS: Equivalent event response content.
+PASS: Experiment A bypassed event-detail caching.
+PASS: All Experiment B trials were cache HITs.
+PASS: Source event remained unchanged.
+PASS: 28 valid trending increments.
+
+Performance statistics (ms)
+-------------------------------------------------------
+Metric                   Database             Redis
+minimum_ms               4.708372          0.194337
+maximum_ms               4.980071          0.321933
+average_ms               4.877151          0.236585
+median_ms                4.895926          0.226759
+
+Generated files:
+  results/benchmark/cache_timings.csv
+  results/benchmark/cache_statistics.csv
+  results/benchmark/cache_comparison.png
+
+PASS: Benchmark measurements and outputs generated.
+Benchmark Redis keys cleaned up.

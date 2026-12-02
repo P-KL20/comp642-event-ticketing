@@ -1,0 +1,5 @@
+metric,database_ms,redis_ms
+minimum_ms,4.708372,0.194337
+maximum_ms,4.980071,0.321933
+average_ms,4.877151,0.236585
+median_ms,4.895926,0.226759
